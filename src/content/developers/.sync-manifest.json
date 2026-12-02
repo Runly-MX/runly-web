@@ -1,9 +1,9 @@
 {
   "source": "runly/docs/developers",
-  "revision": "f8974f9240f5fb6187836b07abe574ec0c6f15f5",
+  "revision": "e3e812fe276748fb373d7b269100ab1573e9b696",
   "dirty": false,
   "files": {
-    "acciones.md": "b05da340cca8d6aec1c0617f0e804ffd135d67fb3ba323000bcefb7ca9256cf6",
+    "acciones.md": "9e3072c08b6694b4233b81788f8e9046616ebcd4fdc6e23e60c0265dfa4421e1",
     "api-modulos.md": "4d1c58ee9cc34633aa9121c9d32dcb2cc38a0cf952929c890fb52eadedec25c5",
     "automatizaciones.md": "af4ec3d76f2df77bf1bc6a3f699cb018fd1823245c3893c1b2f8b440e53d701d",
     "campos.md": "78a1bc416aba04c04f65e8abf7b5f5146e9943a675ac1eaeb192998bdf97b9b7",
@@ -19,10 +19,11 @@
     "iconos.md": "93a3a7f4b0253d8118777a68bdc932b98f0743a3dec307a3c6ab14ee85306c32",
     "index.md": "049750cdca4fe1357cff226bd6fc551afab6f4977565a33e42be2f3843788a50",
     "librerias.md": "7f5e372eb960370e436a6c2bf0debf97c70a71ac066859cd3bc0fbc22ff2ded4",
-    "mcp.md": "bb8141fd13dc51d4c74eb98e25e675ebee2e388c103265ca79e3f7e8d4e9b5f7",
+    "mcp.md": "29efb6829cec86f51c2ab8c4b35939c850678bc1daddeb0d4336708fdf2cc65e",
+    "paginas.md": "eb58603907226ec8df5a9e665cbc271306cba3da3563e280262207a45741f17c",
     "pantallas-react.md": "edd0665247dff8cecaad129c9a95c01bbedf75bb1baaec78df22eeca5b53873c",
     "relaciones.md": "d406a832bfa144f38f80bb16a59f862d00bfd17ce03bdf41fff60c9a28c2968f",
-    "servicios-y-eventos.md": "d66f7127de2fb32cde7a1faf59d8a05b753785bf037e2cf2b9f85e5983ba2050",
+    "servicios-y-eventos.md": "92ea21012848e1df03a5f66198bc196ba40fddbe2441efe7459bdd0c06091061",
     "solucion-problemas.md": "ee24af6e4dd47a8f424c8717fe1fc07be21afa4f6a02ee3aa15560a6c8ad1c99",
     "studio-template-package.md": "5fffe41c79bb754876bd81f14cfb082336b79785523beb60997033e937ac7674",
     "website-template-package.md": "eeb6ae977956b67be5990ad091ffac3d108f4f227b050e4c574fbe8c3bf29117"
