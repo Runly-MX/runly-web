@@ -1,6 +1,6 @@
 {
   "source": "runly/docs/developers",
-  "revision": "e3e812fe276748fb373d7b269100ab1573e9b696",
+  "revision": "5c850d95d2217061e9f8e1a9ffb8e8fa3eac5416",
   "dirty": false,
   "files": {
     "acciones.md": "9e3072c08b6694b4233b81788f8e9046616ebcd4fdc6e23e60c0265dfa4421e1",
@@ -9,6 +9,7 @@
     "campos.md": "78a1bc416aba04c04f65e8abf7b5f5146e9943a675ac1eaeb192998bdf97b9b7",
     "catalogo-comunitario.md": "243be5948974d1b602be2f4d8803591fd2ea2aaaa73c3a1a6d7a9d6753a0678e",
     "catalogo.md": "af531391bcd2741d1b54fe0bb6ea65f1dc3828db2776d45a6a6649505bc44274",
+    "ciclo-de-vida.md": "cd408a365582e189912d4f806453639dc15ac4a77ab9796bc37a440c4412bc1b",
     "componentes.md": "e7d82aa37cc0868b229242b4e5c5ee605b0824e71d3e2f59e16fb607902e0d3f",
     "conexiones.md": "21702adabebcb7cff6647dc294f78d1619373dcd74719ecabc4c02dc1d5f7577",
     "datos-inteligentes.md": "1b6f6ccb9b3dbe98479573094dd1687e3d693828e11665d61da5bd8a3a8fa74a",
