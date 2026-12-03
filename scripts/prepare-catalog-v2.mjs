@@ -5,9 +5,9 @@ import {pathToFileURL} from 'node:url';
 import {OFFICIAL_KEYS} from './prepare-catalog.mjs';
 
 // Catalog v2 (community/official/managed, sequenced and signed) is prepared in
-// parallel to v1 and never replaces it. No production community key exists yet:
-// until it is pinned here and in Runly, only TEST keys with .artifacts/ output.
-export const COMMUNITY_KEYS=[];
+// parallel to v1 and never replaces it. Only the public Community identity is mirrored;
+// the private key stays with its custodian and test keys remain confined to .artifacts/.
+export const COMMUNITY_KEYS=Object.freeze(['MCowBQYDK2VwAyEApI1WjP2Zq/LXIq3DclzV/KjsBuofxlJJ0EUmlmdDdag=']);
 const RELEASE_DOMAIN='runly.catalog.v2.community-release\n',SNAPSHOT_DOMAIN='runly.catalog.v2.snapshot\n';
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])])):value;
