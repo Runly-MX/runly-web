@@ -1,6 +1,6 @@
 {
   "source": "runly/docs/developers",
-  "revision": "a58d062cf9cae39df0baac882b5554bdb386957c",
+  "revision": "95fd6c604664bfe3ec0d0d2f18dbdb8e8930c8ad",
   "dirty": false,
   "files": {
     "acciones.md": "9e3072c08b6694b4233b81788f8e9046616ebcd4fdc6e23e60c0265dfa4421e1",
@@ -24,7 +24,7 @@
     "paginas.md": "eb58603907226ec8df5a9e665cbc271306cba3da3563e280262207a45741f17c",
     "pantallas-react.md": "edd0665247dff8cecaad129c9a95c01bbedf75bb1baaec78df22eeca5b53873c",
     "relaciones.md": "d406a832bfa144f38f80bb16a59f862d00bfd17ce03bdf41fff60c9a28c2968f",
-    "servicios-y-eventos.md": "e9042ba0a99fb1b1a7533cf73d5c2a4efeabed9a29dfce7016e0528d2c243dc2",
+    "servicios-y-eventos.md": "7e93b9ea649ee24ffef836d6a34039abaa649bca0cacf763aa6df102b206648d",
     "solucion-problemas.md": "edd56fc008779d78140a9d263ec2c126b053cf874c3933572e0b83323d3dd923",
     "studio-template-package.md": "5fffe41c79bb754876bd81f14cfb082336b79785523beb60997033e937ac7674",
     "website-template-package.md": "eeb6ae977956b67be5990ad091ffac3d108f4f227b050e4c574fbe8c3bf29117"
