@@ -29,6 +29,10 @@
     {
       "path": "/identity/chat-reports",
       "icon": "Flag"
+    },
+    {
+      "path": "/identity/devices",
+      "icon": "Smartphone"
     }
   ],
   "runly.files": [
