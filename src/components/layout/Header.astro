@@ -17,6 +17,7 @@ import {
   CodeXml,
   Braces,
   Store,
+  MonitorSmartphone,
 } from "@lucide/astro";
 import type { NavDictionary } from "../../i18n/types";
 import NavMenuItem from "./NavMenuItem.astro";
@@ -41,6 +42,7 @@ const productLinks = [
   { href: `${prefix}/modulos`, label: locale === "es" ? "Módulos oficiales" : "Official modules", description: nav.descriptions.modules, icon: Blocks },
   { href: `${prefix}/arquitectura`, label: nav.rm3, description: nav.descriptions.rm3, icon: Layers },
   { href: `${prefix}/mirai`, label: nav.mirai, description: nav.descriptions.mirai, icon: Sparkles, badge: "IA" },
+  { href: "/runly-pos", label: "Runly POS", description: locale === "es" ? "Punto de venta para Windows, Android y web, con o sin conexión. Preview para pruebas." : "Point of sale for Windows, Android and web, online or offline. Preview (in Spanish).", icon: MonitorSmartphone, badge: "Preview" },
 ];
 
 // Marketplace is its own menu: official modules live under "Producto"; this

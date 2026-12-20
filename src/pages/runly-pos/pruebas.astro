@@ -1,0 +1,121 @@
+---
+// Acceptance guide for the Runly POS Preview tester. Written for someone with a PC or phone and an account on the
+// instance: no repository, terminal, Node, Rust or Docker. Printable (each check has a result box).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/layout/Header.astro";
+import Footer from "../../components/layout/Footer.astro";
+import { getDictionary } from "../../i18n";
+import { POS_RELEASE, formatMB } from "../../data/runly-pos-release";
+import { AlertTriangle, ArrowLeft, Download } from "@lucide/astro";
+
+export const prerender = true;
+const dict = getDictionary("es");
+const r = POS_RELEASE;
+const win = r.downloads.find((d) => d.id === "windows")!;
+const arm = r.downloads.find((d) => d.id === "android-arm64")!;
+
+const prep = [
+  "Empresa en " + r.instanceUrl + " con los módulos Punto de venta y Catálogo activos.",
+  "Productos con precio y código de barras en Catálogo; algunos con control de existencias y al menos uno con promoción o regla de precio.",
+  "Una sucursal (Punto de venta > Administración > General) y una caja (Administración > Cajas y pagos > Nueva terminal).",
+  "La serie de folios de dispositivo de esa caja: en Cajas y pagos, botón \"Sin serie\" junto a la caja > código (ej. CAJA1) > Crear serie de dispositivo.",
+  "Usuarios con rol de cajero y uno con rol de supervisor (las devoluciones y cancelaciones piden supervisor).",
+  "Un administrador de la empresa que pueda vincular dispositivos. Su correo y contraseña se escriben una sola vez en la caja y no se guardan.",
+];
+
+type Step = { title: string; do: string[]; expect: string[] };
+const steps: Step[] = [
+  { title: "Encontrar Runly POS", do: ["Entra en https://runly.mx y abre Producto > Runly POS."], expect: ["Ves la página de Runly POS con el aviso Preview y la sección Descargas."] },
+  { title: "Descargar", do: [`Descarga el instalador de tu plataforma: Windows (${formatMB(win.bytes)}) o Android ARM64 (${formatMB(arm.bytes)}).`, "Windows: en PowerShell, Get-FileHash .\\" + win.file + " y compáralo con el SHA-256 de la página."], expect: ["El SHA-256 coincide exactamente. Si no coincide, no instales y avisa."] },
+  { title: "Instalar", do: ["Windows: abre el instalador. Si aparece \"Windows protegió su PC\", pulsa Más información > Ejecutar de todas formas (el candidato no está firmado).", "Android: abre el APK, permite \"Instalar apps desconocidas\" para el navegador y confirma."], expect: ["Runly POS aparece en el menú Inicio o entre las apps, abre y muestra \"Vincular esta caja\"."] },
+  { title: "Vincular con " + r.instanceUrl, do: ["Escribe " + r.instanceUrl + " en Dirección de la instancia. Deja vacía la huella del Edge.", "Escribe correo y contraseña del administrador y pulsa Conectar."], expect: ["La caja se conecta y pide elegir sucursal y caja. Un certificado inválido o una contraseña errónea muestran un mensaje claro y no avanzan."] },
+  { title: "Elegir empresa, sucursal y caja", do: ["Si el administrador pertenece a varias empresas, elige la de pruebas.", "Elige sucursal y caja; revisa el aviso de la serie de folios; elige la vigencia sin conexión (7 días)."], expect: ["Solo aparecen las sucursales y cajas de esa empresa. La caja muestra \"Serie de folios del dispositivo: …\". Si dice que no tiene serie, créala en el ERP (preparación, punto 4)."] },
+  { title: "Preparar catálogo, operadores, folios y permisos", do: ["Marca a las personas que usarán la caja; cada una escribe su PIN (6 a 12 dígitos) dos veces.", "Pulsa Vincular esta caja y espera la descarga."], expect: ["La lista de comprobación muestra en verde identidad, catálogo, folios y almacenamiento. Solo entonces aparece \"Ir a la caja\".", "Una persona sin permisos de caja no aparece en la lista."] },
+  { title: "Abrir caja y vender con conexión", do: ["Entra con tu PIN, pulsa Abrir caja y captura el fondo inicial.", "Agrega productos tocándolos, buscándolos o escaneándolos; cobra en efectivo con cambio, luego con tarjeta y una venta con pago mixto."], expect: ["Cada venta recibe un folio de la serie de la caja, imprime o muestra su comprobante y el contador \"por enviar\" vuelve a cero en menos de un minuto.", "La promoción se ve como ahorro en la partida y el total coincide con el ERP."] },
+  { title: "Vender sin conexión", do: ["Desconecta el equipo de internet (Wi-Fi apagado o cable fuera; en Android, modo avión).", "Haz al menos 3 ventas en efectivo, una de ellas con un producto con control de existencias."], expect: ["La caja sigue vendiendo, cada venta tiene folio y el indicador muestra las ventas \"por enviar\".", "Si un producto se queda sin cupo, la caja lo dice y no lo vende de más."] },
+  { title: "Reconectar y verificar la consolidación", do: ["Vuelve a conectar internet. Espera un minuto o pulsa Sincronizar ahora.", "En el ERP, revisa Punto de venta > Analítica (filtra por la caja) y Identidad > Dispositivos offline."], expect: ["El contador vuelve a cero. Cada venta aparece una sola vez en el ERP con su folio, forma de pago e importe, y las existencias bajan una sola vez.", "Ninguna venta queda en conciliación; si alguna queda, anota el folio y el motivo que muestra el ERP."] },
+  { title: "Devoluciones, cancelaciones y comprobantes", do: ["Desde Ventas, abre una venta y usa Devolver esta venta (parcial y luego total). Prueba una cancelación con Cancelar venta completa.", "Reimprime un comprobante con Reimprimir. Repite una devolución sin conexión y sincroniza."], expect: ["La caja pide autorización de supervisor. La devolución nunca supera lo vendido; el efectivo de caja se ajusta.", "La reimpresión sale marcada como copia. Todo aparece consolidado en el ERP una sola vez."] },
+  { title: "Periféricos y cierre", do: ["En Equipos, configura la impresora (perfil, ancho de 58 u 80 mm) y pulsa Ticket de prueba. Prueba lector de códigos, cajón y, si los tienes, báscula y segundo monitor.", "Termina con Arqueo y corte: cuenta el efectivo y cierra la caja."], expect: ["El ticket sale legible, con acentos e importes alineados; el cajón abre una vez por venta en efectivo y no al reimprimir; 20 lecturas seguidas del lector entran completas.", "El corte cuadra con las ventas, devoluciones y movimientos del turno, y aparece en el ERP."] },
+];
+
+const signals = [
+  ["\"Autorización: vence en N h\"", "Se acaba la vigencia sin conexión.", "Conecta la caja para renovarla."],
+  ["Folios bajos o \"Sin serie de folios\"", "Quedan pocos folios reservados o la caja no tiene serie.", "Conecta para recibir más; si no tiene serie, créala en el ERP."],
+  ["\"Requiere conciliación\"", "Una operación no pudo aplicarse sola.", "Un supervisor la revisa en Identidad > Dispositivos offline."],
+  ["\"La instancia necesita actualizarse\"", "El servidor no tiene la versión del punto de venta que espera la caja.", "Avisa al administrador; las ventas pendientes se conservan."],
+  ["\"El certificado de la instancia no es válido\"", "HTTPS mal configurado o una red que intercepta el tráfico.", "No continúes y avisa."],
+];
+---
+
+<BaseLayout title="Guía de pruebas de Runly POS | Preview" description="Guía de aceptación funcional de Runly POS Preview: descargar, instalar, vincular con app.runly.mx, vender con y sin conexión, consolidar, devoluciones, cancelaciones y periféricos." locale="es" path="/runly-pos/pruebas" hasEnglish={false}>
+  <Header locale="es" nav={dict.nav} />
+  <main id="contenido" class="bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <a href="/runly-pos" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[color:var(--rl-blue)] underline underline-offset-4 print:hidden"><ArrowLeft class="w-4 h-4" aria-hidden="true" /> Runly POS</a>
+      <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Guía de pruebas de aceptación</h1>
+      <p class="mt-3 text-slate-600">Runly POS {r.channel} {r.version} con {r.instanceUrl}. Necesitas un PC con Windows 10/11 o un teléfono o tableta Android, y una cuenta en la empresa de pruebas. No hace falta instalar herramientas de desarrollo ni tener acceso al código.</p>
+
+      <div class="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 flex gap-3 text-sm text-amber-700">
+        <AlertTriangle class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+        <p>Usa solo la empresa y los datos de pruebas. Esta versión no está aprobada para un negocio real: no cobres a clientes reales con ella.</p>
+      </div>
+
+      <h2 class="mt-12 text-2xl font-extrabold text-slate-900">Antes de empezar: lo que prepara el administrador en Runly</h2>
+      <ol class="mt-4 list-decimal pl-6 space-y-2 text-sm text-slate-700 leading-relaxed">
+        {prep.map((p) => <li>{p}</li>)}
+      </ol>
+      <a href="/runly-pos#descargas" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold px-5 py-3 transition-colors print:hidden"><Download class="w-4 h-4" aria-hidden="true" /> Ir a las descargas</a>
+
+      <h2 class="mt-14 text-2xl font-extrabold text-slate-900">Recorrido de prueba</h2>
+      <p class="mt-2 text-sm text-slate-600">Para cada paso, anota PASA o FALLA y, si falla, qué viste. Puedes imprimir esta página.</p>
+      <ol class="mt-6 space-y-6">
+        {steps.map((s, i) => (
+          <li class="rounded-2xl border border-slate-200 p-6 break-inside-avoid">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-bold text-slate-900 flex gap-3"><span class="w-7 h-7 shrink-0 rounded-full bg-runly-blue text-white text-sm font-bold flex items-center justify-center" aria-hidden="true">{i + 1}</span><span class="pt-0.5"><span class="sr-only">Paso {i + 1}: </span>{s.title}</span></h3>
+              <span class="shrink-0 text-xs text-slate-500 border border-slate-300 rounded-md px-2 py-1" aria-hidden="true">PASA / FALLA</span>
+            </div>
+            <div class="mt-4 grid sm:grid-cols-2 gap-5 text-sm leading-relaxed">
+              <div>
+                <p class="font-semibold text-slate-900">Haz</p>
+                <ul class="mt-1.5 list-disc pl-5 space-y-1.5 text-slate-700">{s.do.map((x) => <li>{x}</li>)}</ul>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-900">Resultado esperado</p>
+                <ul class="mt-1.5 list-disc pl-5 space-y-1.5 text-slate-700">{s.expect.map((x) => <li>{x}</li>)}</ul>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <h2 class="mt-14 text-2xl font-extrabold text-slate-900">Señales que puedes ver</h2>
+      <div class="mt-4 overflow-x-auto rounded-2xl border border-slate-200" tabindex="0" role="region" aria-label="Tabla de señales">
+        <table class="w-full text-sm text-left">
+          <caption class="sr-only">Mensajes de la caja, su significado y qué hacer</caption>
+          <thead class="bg-slate-50 text-slate-700"><tr><th scope="col" class="px-4 py-3 font-semibold">Mensaje</th><th scope="col" class="px-4 py-3 font-semibold">Qué significa</th><th scope="col" class="px-4 py-3 font-semibold">Qué hacer</th></tr></thead>
+          <tbody class="divide-y divide-slate-200">
+            {signals.map(([m, mean, act]) => <tr><th scope="row" class="px-4 py-3 font-semibold text-slate-900 align-top">{m}</th><td class="px-4 py-3 text-slate-600 align-top">{mean}</td><td class="px-4 py-3 text-slate-600 align-top">{act}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="mt-14 text-2xl font-extrabold text-slate-900">Reportar un problema</h2>
+      <ul class="mt-4 list-disc pl-6 space-y-2 text-sm text-slate-700 leading-relaxed">
+        <li>Anota el paso, la hora, el folio de la venta (si hay) y una captura de pantalla.</li>
+        <li>En la caja, abre Más > Diagnóstico para soporte y guarda el informe. No incluye PIN, contraseñas, tokens ni el contenido de las ventas.</li>
+        <li>Indica plataforma, versión ({r.version}) y, para periféricos, marca y modelo exactos.</li>
+        <li>Envíalo al responsable de las pruebas. Nunca envíes contraseñas ni PIN.</li>
+      </ul>
+
+      <h2 class="mt-14 text-2xl font-extrabold text-slate-900">Actualizar y desinstalar</h2>
+      <ul class="mt-4 list-disc pl-6 space-y-2 text-sm text-slate-700 leading-relaxed">
+        <li><strong>Actualizar:</strong> cuando haya un candidato nuevo, cierra Runly POS con su ventana e instala el nuevo encima. Se conservan vinculación, caja abierta y ventas pendientes. En Android, instala el APK nuevo encima.</li>
+        <li><strong>Desinstalar en Windows:</strong> sincroniza hasta que no quede nada por enviar y cierra la caja; luego Configuración > Aplicaciones > Runly POS > Desinstalar. Los datos locales se conservan por seguridad.</li>
+        <li><strong>Desinstalar en Android:</strong> sincroniza primero. Desinstalar borra los datos de la app, incluidas las ventas no enviadas.</li>
+        <li>Al terminar las pruebas, el administrador revoca la caja en Identidad > Dispositivos offline.</li>
+      </ul>
+    </div>
+  </main>
+  <Footer locale="es" footer={dict.footer} showStatus={false} />
+</BaseLayout>
