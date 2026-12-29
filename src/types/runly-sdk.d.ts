@@ -2,4 +2,3 @@
 // the published 0.5.6 tarball: no .d.ts anywhere, no "types" field in
 // package.json). Ambient `any` module until upstream publishes types.
 declare module "@raulbellosom/runly-sdk";
-declare module "@raulbellosom/runly-sdk/react";

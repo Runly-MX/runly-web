@@ -137,16 +137,6 @@ The form in `ContactSection.astro` is fully functional client-side (validation, 
 
 Optional spam protection: set `PUBLIC_TURNSTILE_SITE_KEY` to render a Cloudflare Turnstile widget; left blank, the form still submits without it.
 
-### Live chat (guestChat)
-
-A floating chat button (`src/components/ChatWidgetIsland.tsx`, mounted once in `BaseLayout.astro` via `<ChatWidgetIsland client:idle />`) wraps the SDK's own `ChatWidget` React component, wired to the shared `runlySdk` client. This is the **only piece of this site that uses React** — `@astrojs/react` was added solely so this one prebuilt component could be reused instead of hand-rolling a chat UI; everything else stays plain Astro.
-
-It renders nothing (not even an empty button) when:
-- `PUBLIC_RUNLY_API_URL`/`PUBLIC_RUNLY_COMPANY` aren't set (`runlySdk` is `null`), or
-- the ERP reports no chat availability — which is also what happens if the `runly.chat` module isn't installed/enabled on the instance, or no agents are online. `useGuestChat` fails soft on any `getAvailability()` error, so a missing module never breaks the page.
-
-Needs no ERP-side setup beyond `runly.chat` being installed and enabled — no separate form/site registration like the contact form needs.
-
 ### Known SDK gap
 
 `@raulbellosom/runly-sdk` currently ships without TypeScript declarations (`.d.ts`), even as of 0.5.6 — see `src/types/runly-sdk.d.ts` for the local ambient module workaround. Worth fixing upstream in the SDK's own repo at some point.

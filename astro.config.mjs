@@ -29,8 +29,7 @@ export default defineConfig({
         locales: { es: "es-MX", en: "en-US" },
       },
     }),
-    // React only for the guestChat floating widget (@raulbellosom/runly-sdk's
-    // ChatWidget) — everything else on this site stays plain Astro/no framework.
+    // React only for the Marketplace galleries; everything else stays plain Astro.
     react(),
   ],
   vite: {

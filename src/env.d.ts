@@ -13,9 +13,7 @@ interface ImportMetaEnv {
   // submissions (and future analytics/chat) to runly.mx specifically.
   readonly PUBLIC_RUNLY_SITE_ID: string;
   readonly PUBLIC_RUNLY_CONTACT_FORM_ID: string;
-  // Only needed once auth/guest-chat features are wired up — plain form
-  // submissions work without them (see @raulbellosom/runly-sdk's
-  // createStorefrontClient: supabase creds are optional).
+  // Optional: analytics and form submissions work without a Supabase session.
   readonly PUBLIC_RUNLY_SUPABASE_URL: string;
   readonly PUBLIC_RUNLY_SUPABASE_ANON_KEY: string;
   // Cloudflare Turnstile site key (optional spam protection for the contact
