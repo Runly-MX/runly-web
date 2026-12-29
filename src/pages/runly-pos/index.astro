@@ -1,259 +1,198 @@
 ---
-// Runly POS product page (Preview channel). Spanish-only, like Runly Developer. Downloads and hashes come from
-// src/data/runly-pos-release.ts; screenshots are captures of the verified AirFlow candidate (synthetic data).
+// Runly POS product page. Spanish only, like Runly Developer. The build offered comes from src/data/runly-pos-release.ts; every
+// screenshot is the real product with a fictitious store. Android has no public build yet: do not offer a download until it has.
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/layout/Header.astro";
 import Footer from "../../components/layout/Footer.astro";
 import { getDictionary } from "../../i18n";
-import { POS_RELEASE, formatMB } from "../../data/runly-pos-release";
-import { AlertTriangle, ArrowRight, Download, Monitor, Smartphone, Globe, Server, WifiOff, RefreshCw, Receipt, Undo2, Ban, Printer, Boxes, Tag, Users, BarChart3, Link2, ShieldCheck, ClipboardCheck } from "@lucide/astro";
-import shotSale from "../../assets/runly-pos/windows-venta.png";
-import shotCharge from "../../assets/runly-pos/windows-cobro-oscuro.png";
-import shotLink from "../../assets/runly-pos/windows-vincular.png";
-import shotAnalytics from "../../assets/runly-pos/erp-analitica.png";
-import shotAndroid from "../../assets/runly-pos/android-venta.png";
+import { POS_RELEASE as r, formatMB } from "../../data/runly-pos-release";
+import { Download, Printer, Inbox, ScanBarcode, Scale, Monitor, Tag } from "@lucide/astro";
+import * as shot from "../../components/pos/shots";
+import "../../styles/pos.css";
 
 export const prerender = true;
 const dict = getDictionary("es");
-const r = POS_RELEASE;
+const wide = { widths: [960, 1440, 2160, 2880], sizes: "(min-width: 900px) 72vw, 190vw" };
+const phone = { widths: [390, 780], sizes: "(min-width: 900px) 20vw, 60vw" };
 
-const platforms = [
-  { icon: Monitor, title: "Windows", text: "Aplicación de escritorio para la caja de mostrador: teclado con atajos, lector de códigos, impresora de tickets y cajón. Sigue vendiendo sin internet." },
-  { icon: Smartphone, title: "Android", text: "La misma caja en teléfonos y tabletas, con cámara para escanear y diseño adaptado a pantallas táctiles. En esta Preview se distribuye solo para pruebas." },
-  { icon: Globe, title: "POS Web", text: "El punto de venta dentro de Runly, desde cualquier navegador. Incluye restaurante, comandero, cocina, apartados y cajas por enlace que abren sin entrar al ERP." },
-  { icon: Server, title: "Runly Edge", text: "Servidor local de la sucursal. Las cajas confirman ventas con el Edge por la red del local aunque falle internet. No se distribuye en esta Preview." },
+const steps = [
+  { title: "Elige", text: "Toca la foto, busca por nombre o pasa el lector. Las promociones se aplican solas.", wide: shot.venta, phone: shot.phoneVenta, alt: "Catálogo con fotos de productos y una venta con varias partidas y su total" },
+  { title: "Cobra", text: "Efectivo, tarjeta, transferencia o varias formas a la vez. La caja calcula el cambio.", wide: shot.cobro, phone: shot.phoneCobro, alt: "Pantalla de cobro en efectivo con teclado numérico y cambio" },
+  { title: "Entrega", text: "Imprime el ticket con los datos de tu tienda y sigue con la siguiente persona.", wide: shot.listo, phone: shot.phoneTicket, alt: "Venta confirmada con su folio, el cambio y el comprobante" },
 ];
 
-const features = [
-  { icon: Receipt, title: "Ventas", text: "Catálogo visual o modo mostrador, búsqueda y escaneo, efectivo, tarjeta, transferencia, crédito, puntos y pago mixto." },
-  { icon: Undo2, title: "Devoluciones", text: "Totales o parciales sobre el comprobante original, con autorización de supervisor." },
-  { icon: Ban, title: "Cancelaciones", text: "Cancelación de ventas con motivo y rastro de auditoría; nunca se borra una venta." },
-  { icon: Printer, title: "Impresión", text: "Tickets con el diseño de tu negocio, reimpresión marcada como copia y cola que nunca repite un ticket dudoso por sí sola." },
-  { icon: Boxes, title: "Inventario", text: "Existencias por sucursal, cupos para vender sin conexión y costos para calcular la rentabilidad." },
-  { icon: Tag, title: "Promociones", text: "Reglas de precio y promociones aplicadas en la caja, con el ahorro visible en cada partida." },
-  { icon: Users, title: "Clientes", text: "Clientes del punto de venta con grupo de precio, crédito y puntos, compartidos con Runly." },
-  { icon: BarChart3, title: "Analítica", text: "Ventas netas y brutas, devoluciones, cancelaciones, caja, inventario, mermas, rentabilidad y costos por sucursal, caja y operador." },
+const gear = [
+  { icon: Printer, name: "Impresora de tickets", text: "Térmica de 58 u 80 mm por USB, red o Bluetooth, o cualquiera que ya imprima desde Windows." },
+  { icon: Inbox, name: "Cajón de dinero", text: "Conectado a la impresora. Se abre al cobrar en efectivo." },
+  { icon: ScanBarcode, name: "Lector de códigos", text: "USB o Bluetooth, de los que escriben como un teclado." },
+  { icon: Scale, name: "Báscula", text: "Con cable serie o USB, compatible con Mettler Toledo. Un botón pasa el peso a la venta." },
+  { icon: Monitor, name: "Pantalla para el cliente", text: "Un segundo monitor muestra los productos, el total y el cambio." },
+  { icon: Tag, name: "Impresora de etiquetas", text: "Para precios y códigos de barras, en las marcas que usan ZPL o TSPL." },
 ];
 
-// "Soportado" = implemented and tested against simulators or virtual ports. "Certificado" = tested on a physical device
-// of that exact model. Nothing physical is certified yet; keep this table honest when that changes.
-const peripherals = [
-  { device: "Impresoras de tickets", support: "ESC/POS por USB (cola de Windows), red (puerto 9100) y Bluetooth/COM; perfiles Epson, Star y genérico; 58 y 80 mm. También impresión por la cola de Windows (GDI)." },
-  { device: "Cajón de efectivo", support: "Pulso por la impresora (RJ11/RJ12) o por puerto COM. Abre una vez por venta en efectivo; la apertura manual pide supervisor." },
-  { device: "Lectores de códigos", support: "Lectores USB y Bluetooth en modo teclado; cámara en Android; handhelds Android con DataWedge." },
-  { device: "Básculas", support: "Protocolo Mettler Toledo MT-SICS nivel 0 por puerto serie o USB-COM. Otros protocolos (Toledo 8217, CAS, Torrey) aún no." },
-  { device: "Pantalla del cliente", support: "Segundo monitor en Windows con la venta en curso y el total." },
-  { device: "Impresoras de etiquetas", support: "ZPL y TSPL por red o cola de Windows, con plantillas de etiqueta de producto." },
-];
-
-const linkSteps = [
-  "En Runly (https://app.runly.mx), un administrador crea la sucursal y la caja en Punto de venta > Administración > Cajas y pagos.",
-  "En la misma lista, pulsa \"Sin serie\" junto a la caja y crea su serie de folios de dispositivo. Sin ella la caja no puede vender.",
-  "Abre Runly POS en el equipo, escribe https://app.runly.mx y el correo y la contraseña del administrador. Esas credenciales no se guardan en el equipo.",
-  "Elige la sucursal y la caja, el nombre del equipo y cuántos días puede operar sin conexión.",
-  "Marca a las personas que usarán la caja; cada una define su PIN de 6 a 12 dígitos en el propio equipo.",
-  "Runly POS descarga catálogo, folios, cupos y formato de ticket. Cuando la lista de comprobación está en verde, abre caja y vende.",
+const faq = [
+  { q: "¿Cuánto tiempo puede vender sin internet?", a: "Tú lo decides al conectar la caja: de 24 horas a 30 días. Al terminar ese plazo, un administrador entra con su cuenta y la caja sigue vendiendo." },
+  { q: "¿Qué puedo cobrar sin internet?", a: "Efectivo, con todos los productos que ya están en la caja. Tarjeta, transferencia y crédito necesitan conexión." },
+  { q: "¿Qué necesito para empezar?", a: "Una computadora con Windows 10 u 11 de 64 bits y una cuenta de Runly con el módulo Punto de venta. Si todavía no tienes cuenta, escríbenos y te ayudamos a abrirla." },
+  { q: "¿Puedo tener varias cajas?", a: "Sí. Cada una lleva su propia serie de folios y su propio corte, y todas comparten catálogo, precios y clientes." },
+  { q: "¿Pierdo algo al actualizar?", a: "No. Cierra Runly POS e instala la versión nueva encima: conserva la conexión, los PIN, la caja abierta y las ventas por enviar." },
+  { q: "¿Funciona en mi teléfono?", a: "La web de Runly ya cobra desde el navegador del teléfono. La aplicación para Android viene en camino." },
 ];
 ---
 
-<BaseLayout title="Runly POS | Punto de venta para Windows, Android y web, con o sin conexión" description="Runly POS es el punto de venta de Runly para Windows, Android y web: vende sin internet, sincroniza con tu instancia, imprime tickets y controla inventario, clientes y promociones. Versión Preview para pruebas." locale="es" path="/runly-pos" hasEnglish={false}>
+<BaseLayout title="Runly POS | El punto de venta que cobra aunque se vaya el internet" description="Runly POS es el punto de venta de Runly para Windows y web: vende con o sin internet, imprime tickets, controla caja e inventario y junta todas tus sucursales. Descárgalo para Windows." locale="es" path="/runly-pos" hasEnglish={false}>
   <Header locale="es" nav={dict.nav} />
-  <main id="contenido">
-    <section class="bg-gradient-to-b from-runly-navy to-[#0A1024] text-white pt-20 pb-16 sm:pt-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-orange-300 text-xs font-semibold mb-5">
-            Runly POS · {r.channel} {r.version}
-          </div>
-          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">El punto de venta que <span class="text-gradient-orange">no se detiene</span></h1>
-          <p class="mt-5 text-base sm:text-lg text-slate-300">
-            Una caja para Windows, Android y web conectada a tu instancia de Runly. Vende aunque se caiga internet, imprime tus tickets y, al volver la conexión, consolida cada venta en el inventario, la caja y la analítica central.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href="#descargas" class="inline-flex items-center gap-2 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold px-6 py-3 transition-colors"><Download class="w-4 h-4" aria-hidden="true" /> Descargar la Preview</a>
-            <a href="/runly-pos/pruebas" class="inline-flex items-center gap-2 rounded-full border border-white/25 hover:bg-white/10 text-white font-semibold px-6 py-3 transition-colors">Guía de pruebas <ArrowRight class="w-4 h-4" aria-hidden="true" /></a>
-          </div>
-        </div>
-        <Image src={shotSale} alt="Runly POS para Windows: catálogo de productos con fotos y un ticket con cuatro partidas, promociones aplicadas y total de 356 pesos" widths={[640, 1366]} sizes="(min-width: 1024px) 560px, 100vw" class="w-full h-auto rounded-2xl border border-white/10 shadow-2xl" loading="eager" />
-      </div>
-    </section>
-
-    <section class="bg-amber-50 border-y border-amber-200" aria-labelledby="aviso-preview">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex gap-3 text-sm text-amber-700">
-        <AlertTriangle class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-        <p><strong id="aviso-preview">Versión Preview para pruebas de aceptación.</strong> {r.version} es un candidato: sirve para probar con {r.instanceUrl}, pero todavía no está aprobado para uso comercial. Faltan la certificación física de periféricos, la firma de los instaladores y las pruebas de aislamiento y operación prolongada sin conexión. <a class="underline underline-offset-4 font-semibold" href="#limitaciones">Ver limitaciones</a>.</p>
-      </div>
-    </section>
-
-    <section class="py-20 bg-white" aria-labelledby="plataformas">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="plataformas" class="text-3xl font-extrabold tracking-tight text-slate-900 max-w-2xl">Una caja, cuatro formas de usarla</h2>
-        <p class="mt-3 text-slate-600 max-w-2xl">Todas comparten catálogo, precios, clientes, folios e inventario con tu instancia de Runly.</p>
-        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {platforms.map(({ icon: Icon, title, text }) => (
-            <div class="rounded-2xl border border-slate-200 p-6">
-              <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center mb-4"><Icon class="w-5 h-5" aria-hidden="true" /></div>
-              <h3 class="font-bold text-slate-900">{title}</h3>
-              <p class="mt-2 text-sm text-slate-600 leading-relaxed">{text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="py-20 bg-slate-50" aria-labelledby="sin-conexion">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <h2 id="sin-conexion" class="text-3xl font-extrabold tracking-tight text-slate-900">Sin internet, la caja sigue vendiendo</h2>
-          <div class="mt-6 space-y-5">
-            <div class="flex gap-4">
-              <WifiOff class="w-6 h-6 text-orange-600 shrink-0" aria-hidden="true" />
-              <div>
-                <h3 class="font-bold text-slate-900">Operación autónoma</h3>
-                <p class="mt-1 text-sm text-slate-600 leading-relaxed">La caja guarda catálogo, precios, folios reservados y cupos de existencias en el equipo. Cada venta queda confirmada con su folio local aunque no haya red, dentro de la vigencia que autorizó el administrador.</p>
-              </div>
-            </div>
-            <div class="flex gap-4">
-              <RefreshCw class="w-6 h-6 text-orange-600 shrink-0" aria-hidden="true" />
-              <div>
-                <h3 class="font-bold text-slate-900">Sincronización central</h3>
-                <p class="mt-1 text-sm text-slate-600 leading-relaxed">Al volver la conexión, la caja envía sola lo pendiente. Runly aplica cada venta una sola vez en inventario, caja y analítica, y lo que no puede aplicarse solo queda en conciliación para un supervisor. Nada se pierde ni se duplica.</p>
-              </div>
-            </div>
-            <div class="flex gap-4">
-              <Server class="w-6 h-6 text-orange-600 shrink-0" aria-hidden="true" />
-              <div>
-                <h3 class="font-bold text-slate-900">Con Runly Edge</h3>
-                <p class="mt-1 text-sm text-slate-600 leading-relaxed">En sucursales con varias cajas, un Edge en la red local comparte historial, disponibilidad y devoluciones entre cajas sin internet, y consolida después con la instancia central.</p>
-              </div>
+  <main id="contenido" class="pos" data-pos>
+    <section class="pos-hero" data-pos-scene>
+      <div class="pos-wrap">
+        <div class="pos-hero-copy">
+          <h1>Cobra aunque se vaya el internet</h1>
+          <div class="pos-hero-row">
+            <p class="pos-lead">Runly POS es una caja rápida para tu tienda. Guarda cada venta en tu computadora y la envía sola a Runly en cuanto hay conexión.</p>
+            <div class="pos-hero-get">
+              <a href="#descargar" class="pos-btn"><Download class="h-5 w-5" aria-hidden="true" /> Descargar para Windows</a>
+              <small>{formatMB(r.windows.bytes)}, para Windows 10 y 11</small>
             </div>
           </div>
         </div>
-        <Image src={shotCharge} alt="Pantalla de cobro de Runly POS en tema oscuro: formas de pago, teclado numérico, importes rápidos y botón Confirmar cobro" widths={[640, 1366]} sizes="(min-width: 1024px) 560px, 100vw" class="w-full h-auto rounded-2xl border border-slate-200 shadow-xl" />
-      </div>
-    </section>
-
-    <section class="py-20 bg-white" aria-labelledby="funciones">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="funciones" class="text-3xl font-extrabold tracking-tight text-slate-900 max-w-2xl">Todo lo del mostrador, conectado al negocio</h2>
-        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {features.map(({ icon: Icon, title, text }) => (
-            <div class="rounded-2xl border border-slate-200 p-6">
-              <Icon class="w-5 h-5 text-orange-600" aria-hidden="true" />
-              <h3 class="mt-3 font-bold text-slate-900">{title}</h3>
-              <p class="mt-2 text-sm text-slate-600 leading-relaxed">{text}</p>
-            </div>
-          ))}
-        </div>
-        <div class="mt-12 grid lg:grid-cols-3 gap-6 items-start">
-          <figure class="lg:col-span-2">
-            <Image src={shotAnalytics} alt="Analítica comercial del punto de venta en Runly: filtros por sucursal, terminal, operador y forma de pago, y tarjetas de ventas netas, brutas, transacciones y ticket promedio" widths={[640, 1366]} sizes="(min-width: 1024px) 760px, 100vw" class="w-full h-auto rounded-2xl border border-slate-200 shadow-xl" />
-            <figcaption class="mt-3 text-sm text-slate-500">La analítica y la administración viven en Runly: lo que vende cada caja aparece consolidado por sucursal.</figcaption>
-          </figure>
-          <figure class="max-w-[280px] mx-auto lg:mx-0">
-            <Image src={shotAndroid} alt="Runly POS en un teléfono Android: catálogo en dos columnas, barra de total con botón Cobrar y navegación inferior" widths={[280, 540]} sizes="280px" class="w-full h-auto rounded-[2rem] border-4 border-slate-800 shadow-xl" />
-            <figcaption class="mt-3 text-sm text-slate-500">Android, con escaneo por cámara.</figcaption>
-          </figure>
+        <div class="pos-hero-stage">
+          <div class="pos-screen"><Image src={shot.venta} alt="Runly POS en Windows: catálogo con fotos a la izquierda y la venta en curso a la derecha" class="pos-shot" widths={wide.widths} sizes="(min-width: 900px) 82rem, 190vw" loading="eager" fetchpriority="high" /></div>
+          <div class="pos-phone"><Image src={shot.phoneVenta} alt="La misma tienda en la pantalla de un teléfono" class="pos-shot" {...phone} loading="eager" /></div>
         </div>
       </div>
     </section>
 
-    <section class="py-20 bg-slate-50" aria-labelledby="perifericos">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="perifericos" class="text-3xl font-extrabold tracking-tight text-slate-900 max-w-2xl">Periféricos: qué está soportado y qué está certificado</h2>
-        <p class="mt-3 text-slate-600 max-w-3xl"><strong>Soportado</strong> significa que la función existe y pasó pruebas con simuladores, puertos virtuales y receptores de red. <strong>Certificado</strong> significa probado en un equipo físico de ese modelo exacto. En esta Preview ningún modelo físico está certificado todavía: si pruebas uno, anota marca, modelo y resultado.</p>
-        <div class="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white" tabindex="0" role="region" aria-label="Tabla de periféricos">
-          <table class="w-full text-sm text-left">
-            <caption class="sr-only">Compatibilidad de periféricos de Runly POS {r.version}</caption>
-            <thead class="bg-slate-50 text-slate-700">
-              <tr><th scope="col" class="px-5 py-3 font-semibold">Dispositivo</th><th scope="col" class="px-5 py-3 font-semibold">Soporte técnico</th><th scope="col" class="px-5 py-3 font-semibold whitespace-nowrap">Certificación física</th></tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              {peripherals.map((p) => (
-                <tr>
-                  <th scope="row" class="px-5 py-4 font-semibold text-slate-900 align-top min-w-[8rem]">{p.device}</th>
-                  <td class="px-5 py-4 text-slate-600 align-top min-w-[14rem]">{p.support}</td>
-                  <td class="px-5 py-4 align-top"><span class="inline-flex rounded-full bg-amber-100 text-amber-700 px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap">Pendiente</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="descargas" class="py-20 bg-white scroll-mt-20" aria-labelledby="descargas-titulo">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="descargas-titulo" class="text-3xl font-extrabold tracking-tight text-slate-900">Descargas · {r.channel} {r.version}</h2>
-        <p class="mt-3 text-slate-600 max-w-3xl">Publicada el {r.publishedOn} desde el commit <code class="text-sm">{r.commit}</code>. Comprueba el SHA-256 antes de instalar: en Windows, <code class="text-sm">Get-FileHash .\archivo.exe</code> en PowerShell. Lista completa en <a class="text-[color:var(--rl-blue)] underline underline-offset-4" href={r.checksumsUrl}>SHA256SUMS.txt</a> y notas en la <a class="text-[color:var(--rl-blue)] underline underline-offset-4" href={r.releaseUrl}>página de la versión</a>.</p>
-        <div class="mt-8 grid lg:grid-cols-3 gap-5">
-          {r.downloads.map((d) => (
-            <div class="rounded-2xl border border-slate-200 p-6 flex flex-col">
-              <div class="flex items-center gap-2">
-                {d.id === "windows" ? <Monitor class="w-5 h-5 text-orange-600" aria-hidden="true" /> : <Smartphone class="w-5 h-5 text-orange-600" aria-hidden="true" />}
-                <h3 class="font-bold text-slate-900">{d.platform}</h3>
-              </div>
-              {d.qaOnly && <span class="mt-3 self-start inline-flex rounded-full bg-amber-100 text-amber-700 px-2.5 py-0.5 text-xs font-semibold">Solo QA</span>}
-              <p class="mt-3 text-sm text-slate-600 leading-relaxed">{d.note}</p>
-              <dl class="mt-4 text-xs text-slate-500 space-y-1">
-                <div><dt class="inline font-semibold">Archivo: </dt><dd class="inline break-all">{d.file}</dd></div>
-                <div><dt class="inline font-semibold">Tamaño: </dt><dd class="inline">{formatMB(d.bytes)} ({d.bytes.toLocaleString("es-MX")} bytes)</dd></div>
-                <div><dt class="inline font-semibold">SHA-256: </dt><dd class="inline font-mono break-all">{d.sha256}</dd></div>
-              </dl>
-              <a href={d.url} class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold px-5 py-3 transition-colors"><Download class="w-4 h-4" aria-hidden="true" /> Descargar<span class="sr-only"> para {d.platform}</span></a>
-            </div>
-          ))}
-        </div>
-        <p class="mt-6 text-sm text-slate-600"><strong>POS Web</strong> no se descarga: ábrelo en Runly, en Punto de venta > Caja.</p>
-      </div>
-    </section>
-
-    <section class="py-20 bg-slate-50" aria-labelledby="vincular">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
-        <div>
-          <div class="flex items-center gap-3"><Link2 class="w-6 h-6 text-orange-600" aria-hidden="true" /><h2 id="vincular" class="text-3xl font-extrabold tracking-tight text-slate-900">Vincular con tu instancia</h2></div>
-          <ol class="mt-6 space-y-4">
-            {linkSteps.map((step, i) => (
-              <li class="flex gap-4">
-                <span class="w-8 h-8 shrink-0 rounded-full bg-runly-blue text-white text-sm font-bold flex items-center justify-center" aria-hidden="true">{i + 1}</span>
-                <p class="text-sm text-slate-700 leading-relaxed pt-1.5">{step}</p>
+    <section class="pos-sale" data-pos-scene="pin" data-steps="3" aria-labelledby="venta">
+      <div class="pos-sale-pin">
+        <div class="pos-wrap">
+          <h2 id="venta">Una venta son tres toques</h2>
+          <ol class="pos-steps">
+            {steps.map((s) => (
+              <li>
+                <h3>{s.title}</h3>
+                <p class="pos-text">{s.text}</p>
+                <div class="pos-screen"><Image src={s.wide} alt={s.alt} class="pos-shot" {...wide} /></div>
+                <div class="pos-phone"><Image src={s.phone} alt={s.alt} class="pos-shot" {...phone} /></div>
               </li>
             ))}
           </ol>
-          <a href="/runly-pos/pruebas" class="mt-8 inline-flex items-center gap-2 text-[color:var(--rl-blue)] font-semibold underline underline-offset-4"><ClipboardCheck class="w-4 h-4" aria-hidden="true" /> Guía completa de pruebas de aceptación</a>
+          <div class="pos-sale-ticket" aria-hidden="true">
+            <div class="pos-ticket">
+              <p><b>Mercado Nogal</b></p>
+              <p>Sucursal Centro</p>
+              <dl>{shot.ticket.lines.map(([name, amount]) => <div><dt>{name}</dt><dd>{amount}</dd></div>)}</dl>
+              <dl style="border:0;padding:0;margin:0">
+                <div><dt>Subtotal</dt><dd>{shot.ticket.subtotal}</dd></div>
+                <div><dt>Impuestos</dt><dd>{shot.ticket.tax}</dd></div>
+                <div class="total"><dt>Total</dt><dd>{shot.ticket.total}</dd></div>
+                <div><dt>Efectivo</dt><dd>{shot.ticket.cash}</dd></div>
+                <div><dt>Cambio</dt><dd>{shot.ticket.change}</dd></div>
+              </dl>
+              <p style="margin-top:1rem">Gracias por tu compra</p>
+            </div>
+          </div>
         </div>
-        <Image src={shotLink} alt="Asistente de Runly POS en el paso Vincular esta caja: dirección de la instancia, huella del servidor Edge, correo y contraseña del administrador" widths={[640, 1366]} sizes="(min-width: 1024px) 560px, 100vw" class="w-full h-auto rounded-2xl border border-slate-200 shadow-xl" />
       </div>
     </section>
 
-    <section id="limitaciones" class="py-20 bg-white scroll-mt-20" aria-labelledby="limitaciones-titulo">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center gap-3"><ShieldCheck class="w-6 h-6 text-emerald-600" aria-hidden="true" /><h2 id="limitaciones-titulo" class="text-2xl font-extrabold text-slate-900">Requisitos y limitaciones del candidato</h2></div>
-        <div class="mt-6 grid sm:grid-cols-2 gap-8 text-sm text-slate-600 leading-relaxed">
-          <div>
-            <h3 class="font-bold text-slate-900">Requisitos</h3>
-            <ul class="mt-3 list-disc pl-5 space-y-2">
-              <li>Windows 10 u 11 de 64 bits. Se instala para el usuario actual, sin permisos de administrador. Usa WebView2 (incluido en Windows 11; si falta, el instalador lo descarga).</li>
-              <li>Android 7.0 o posterior en un equipo ARM64, con "Instalar apps desconocidas" permitido para el navegador.</li>
-              <li>Una empresa en {r.instanceUrl} con el módulo Punto de venta, una sucursal, una caja con serie de folios de dispositivo y usuarios con permisos de caja.</li>
-              <li>Conexión a internet para vincular la caja y para consolidar las ventas.</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="font-bold text-slate-900">Limitaciones de {r.version}</h3>
-            <ul class="mt-3 list-disc pl-5 space-y-2">
-              <li>No apto para uso comercial ni piloto: es un candidato para pruebas de aceptación.</li>
-              <li>Instalador de Windows sin firma Authenticode; la app no se actualiza sola, cada versión se instala encima.</li>
-              <li>Los APK de Android son de depuración y solo para QA. La versión de tienda será otra compilación firmada: habrá que desinstalar esta antes.</li>
-              <li>Ningún periférico físico está certificado todavía.</li>
-              <li>Pendientes antes de la aprobación: aislamiento de red de la caja (B3-19), certificación física, 72 horas reales sin conexión y firma de instaladores y actualizaciones.</li>
-              <li>Restaurante, comandero y apartados se usan desde POS Web.</li>
-            </ul>
+    <section class="pos-night" data-pos-scene="pin" data-steps="3" aria-labelledby="sin-internet">
+      <div class="pos-night-pin">
+        <div class="pos-wrap pos-night-grid">
+          <h2 id="sin-internet">Se va la red y la fila avanza</h2>
+          <ul class="pos-signal">
+            <li><h3>Se corta la conexión</h3><p class="pos-text">La caja te avisa y sigues cobrando en efectivo: mismos productos, mismos precios, mismo ticket.</p></li>
+            <li><h3>Cada venta queda guardada</h3><p class="pos-text">Con su folio, en tu computadora. La caja te dice cuántas faltan por enviar.</p></li>
+            <li><h3>Vuelve y se envían solas</h3><p class="pos-text">Runly recibe cada venta una sola vez, con la hora en que la hiciste.</p></li>
+          </ul>
+        </div>
+        <div class="pos-duo">
+          <div class="pos-wrap">
+            <div class="pos-phone"><Image src={shot.phoneSinRed} alt="Venta sin internet en la pantalla de un teléfono" class="pos-shot" {...phone} /></div>
+            <div class="pos-screen"><Image src={shot.sinRed} alt="Runly POS sin internet, con el aviso de tres ventas por enviar y una venta en curso" class="pos-shot" {...wide} /></div>
+            <div class="pos-screen is-back" aria-hidden="true"><Image src={shot.conectado} alt="" class="pos-shot" {...wide} /></div>
+            <div class="pos-slips" aria-hidden="true">
+              {shot.waiting.map(([folio, total], n) => <span style={`--n:${n};--in:${0.12 + n * 0.12};--out:${0.6 + n * 0.03}`}>{folio}<b>{total}</b></span>)}
+            </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="pos-places" data-pos-scene aria-labelledby="donde">
+      <div class="pos-wrap">
+        <h2 id="donde">Tu tienda, en la pantalla que tengas</h2>
+        <div class="pos-depth">
+          <div class="pos-screen a"><Image src={shot.mostrador} alt="Modo Mostrador en Windows, pensado para teclado y lector" class="pos-shot" {...wide} /></div>
+          <div class="pos-screen b"><Image src={shot.webB} alt={shot.webBAlt} class="pos-shot" {...wide} /></div>
+          <div class="pos-phone c"><Image src={shot.phoneCobro} alt="Cobro desde un teléfono" class="pos-shot" {...phone} /></div>
+        </div>
+        <div class="pos-trio">
+          <div><h3>Windows, para el mostrador</h3><p class="pos-text">Con fotos para tocar o en modo teclado para ir más rápido. Es la que vende sin internet.</p></div>
+          <div><h3>Web, para mesas y oficina</h3><p class="pos-text">Sin instalar nada: caja, mesas, comandas y cocina desde el navegador de cualquier equipo.</p></div>
+          <div><h3>Android, en camino</h3><p class="pos-text">La misma caja en teléfono y tableta, con la cámara como lector. <a class="pos-link" href="/#contacto">Avísame cuando salga</a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pos-close" data-pos-scene aria-labelledby="corte">
+      <div class="pos-wrap pos-close-grid">
+        <div>
+          <h2 id="corte">Al cerrar, sabes si cuadra</h2>
+          <p class="pos-lead mt-7">Cuentas el efectivo y la caja lo compara con lo vendido. Si falta o sobra, lo dice y guarda el motivo.</p>
+        </div>
+        <div class="pos-screen"><Image src={shot.corte} alt="Corte de caja: lo que debería haber, lo contado y la diferencia en cero" class="pos-shot" {...wide} /></div>
+      </div>
+      <div class="pos-wrap pos-close-grid" style="margin-top:clamp(4rem,8vw,8rem)">
+        <div>
+          <h3 style="font-size:clamp(1.6rem,2.6vw,2.4rem)">Y desde donde estés, cómo va el negocio</h3>
+          <p class="pos-text mt-4">Ventas por día y por hora, productos, ganancias, devoluciones e inventario, por sucursal y por caja. Descárgalo en Excel o imprímelo.</p>
+        </div>
+        <div class="pos-screen"><Image src={shot.analitica} alt="Analítica de ventas en la web de Runly con gráficas" class="pos-shot" {...wide} /></div>
+      </div>
+    </section>
+
+    <section class="pos-gear" aria-labelledby="equipos">
+      <div class="pos-wrap">
+        <h2 id="equipos">Conecta lo que ya usas</h2>
+        <p class="pos-lead mt-6">Cada equipo tiene su botón de prueba, para que compruebes que funciona antes de abrir.</p>
+        <dl>{gear.map(({ icon: Icon, name, text }) => <div><Icon aria-hidden="true" /><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section class="pos-get" id="descargar" aria-labelledby="descargar-titulo">
+      <div class="pos-wrap pos-get-grid">
+        <div>
+          <h2 id="descargar-titulo">Pon tu caja a trabajar hoy</h2>
+          <p class="pos-lead">Se instala en tu usuario de Windows, sin pedir permisos de administrador.</p>
+          <a href={r.windows.url} class="pos-btn"><Download class="h-5 w-5" aria-hidden="true" /> Descargar Runly POS</a>
+          <p class="meta">Windows 10 y 11 de 64 bits, {formatMB(r.windows.bytes)}</p>
+          <details>
+            <summary>Si Windows muestra «Windows protegió su PC»</summary>
+            <p>Aparece con programas nuevos que todavía no llevan firma digital. Comprueba que lo descargaste de runly.mx, pulsa <strong>Más información</strong> y después <strong>Ejecutar de todas formas</strong>.</p>
+          </details>
+          <details style="margin-top:0.5rem">
+            <summary>Para tu técnico</summary>
+            <p>Versión {r.version}. SHA-256: <span style="overflow-wrap:anywhere">{r.windows.sha256}</span></p>
+          </details>
+        </div>
+        <ol>
+          <li><h3>Instala</h3><p>Abre el archivo descargado. Tarda menos de un minuto.</p></li>
+          <li><h3>Conecta tu tienda</h3><p>Escribe {r.instanceUrl.replace("https://", "")} y entra con tu cuenta de administrador. Elige la sucursal, la caja y quién va a vender.</p></li>
+          <li><h3>Abre la caja</h3><p>Cada persona entra con su PIN. Escribe el fondo inicial y empieza a vender.</p></li>
+          <li style="display:block" class="pos-get-more"><a class="pos-link" href="/runly-pos/guia">Guía de inicio, paso a paso</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pos-faq" aria-labelledby="preguntas">
+      <div class="pos-wrap">
+        <h2 id="preguntas">Antes de decidir</h2>
+        <div class="pos-faq-list">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+        <p class="pos-lead mt-10">¿Otra duda? <a class="pos-link" href="/#contacto">Escríbenos</a> y te respondemos.</p>
       </div>
     </section>
   </main>
   <Footer locale="es" footer={dict.footer} showStatus={false} />
 </BaseLayout>
+<script>import "../../lib/pos-scenes";</script>

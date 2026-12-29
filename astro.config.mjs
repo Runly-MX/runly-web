@@ -23,7 +23,7 @@ export default defineConfig({
       customSitemaps: process.env.MARKETPLACE_SOURCE !== "fixtures" && process.env.MARKETPLACE_SITEMAP === "1" ? ["https://runly.mx/marketplace/sitemap.xml"] : [],
       // Runtime-resolved Marketplace pages (unlisted/new releases) are noindex.
       // /marketplace/* follows its own opt-in policy (see the helper).
-      filter: (page) => !page.includes("/modulos/detalle/") && marketplaceSitemapAllows(page),
+      filter: (page) => !page.includes("/modulos/detalle/") && !page.includes("/runly-pos/pruebas") && marketplaceSitemapAllows(page),
       i18n: {
         defaultLocale: "es",
         locales: { es: "es-MX", en: "en-US" },
