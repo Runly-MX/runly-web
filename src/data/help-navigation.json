@@ -29,10 +29,6 @@
     {
       "path": "/identity/chat-reports",
       "icon": "Flag"
-    },
-    {
-      "path": "/identity/devices",
-      "icon": "Smartphone"
     }
   ],
   "runly.files": [
@@ -127,6 +123,10 @@
       "icon": "Tag"
     },
     {
+      "path": "/app/m/runly.catalog/pricing",
+      "icon": "Percent"
+    },
+    {
       "path": "/app/m/runly.catalog/inventory",
       "icon": "BarChart3"
     }
@@ -155,6 +155,26 @@
     {
       "path": "/app/m/runly.pos/pos/orders",
       "icon": "ReceiptText"
+    },
+    {
+      "path": "/app/m/runly.pos/pos/clientes",
+      "icon": "Users"
+    },
+    {
+      "path": "/app/m/runly.pos/pos/conciliacion",
+      "icon": "ListChecks"
+    },
+    {
+      "path": "/app/m/runly.pos/pos/cotizaciones",
+      "icon": "FileText"
+    },
+    {
+      "path": "/app/m/runly.pos/pos/analitica",
+      "icon": "BarChart3"
+    },
+    {
+      "path": "/app/m/runly.pos/pos/cajas-conectadas",
+      "icon": "MonitorSmartphone"
     },
     {
       "path": "/app/m/runly.pos/pos/admin",
