@@ -1,7 +1,6 @@
 /* src/styles/global.css */
 @import "tailwindcss";
 @import "./theme.css";
-@import "./home-v2.css";
 
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;

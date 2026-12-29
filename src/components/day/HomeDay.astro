@@ -1,0 +1,156 @@
+---
+// The home page as one working day: the sky of each scene joins the next, the sun follows the scroll and every screen is real.
+// Styles: src/styles/day.css. Motion: src/lib/day.ts.
+import { homeDay } from "../../i18n/home-day";
+import { modules as moduleList } from "../../data/modules";
+import DayShot from "./DayShot.astro";
+import * as s from "./shots";
+import displayFont from "../../assets/fonts/archivo.woff2?url";
+import "../../styles/day.css";
+interface Props { locale: "es" | "en" }
+const { locale } = Astro.props;
+const t = homeDay[locale];
+const prefix = locale === "en" ? "/en" : "";
+const beats = [s.chat, s.compra, s.catalogo];
+const modules = moduleList.filter((m) => m.status === "disponible" && m.id !== "runly.core").sort((a, b) => a.name[locale].localeCompare(b.name[locale], locale));
+const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: t.faq.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) };
+---
+<link rel="preload" as="font" type="font/woff2" crossorigin href={displayFont} />
+<div class="day" data-day>
+  <div class="day-hours">
+  <p class="day-clock" aria-hidden="true"><span data-clock>7:00</span></p>
+
+  <section class="day-hero" data-scene data-time="420">
+    <div class="day-wrap day-hero-copy">
+      <h1>{t.hero.title}</h1>
+      <div class="day-hero-side">
+        <p class="day-lead">{t.hero.lead}</p>
+        <p class="day-actions"><a class="day-btn" href="#contacto">{t.hero.cta}</a><a class="day-link" href="#dia">{t.hero.more}</a></p>
+      </div>
+    </div>
+    <div class="day-hero-stage">
+      <span class="day-sun" aria-hidden="true"></span>
+      <DayShot src={s.inicio} alt={t.hero.alt} eager sizes="(min-width: 900px) 76vw, 170vw" />
+    </div>
+  </section>
+
+  <section class="day-morning" id="dia" data-scene data-time="480">
+    <div class="day-wrap day-morning-grid">
+      <div class="day-copy"><h2>{t.morning.title}</h2><p class="day-text">{t.morning.text}</p></div>
+      <DayShot src={s.calendario} alt={t.morning.alt} class="day-morning-week" />
+      <DayShot src={s.inicioMovil} alt={t.morning.phoneAlt} phone class="day-morning-phone" />
+    </div>
+  </section>
+
+  <section class="day-coffee" data-scene="pin" data-time="540">
+    <div class="day-coffee-pin">
+      <h2 class="day-wrap">{t.coffee.title}</h2>
+      <ol class="day-track">
+        {t.coffee.beats.map((b, i) => (
+          <li style={`--i:${i}`}>
+            <DayShot src={beats[i]} alt={b.alt} sizes="(min-width: 900px) 58vw, 145vw" />
+            <div><h3>{b.title}</h3><p class="day-text">{b.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="day-route" data-scene data-time="660">
+    <svg class="day-road" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-40 760 C 260 760 300 420 560 440 S 780 800 1010 790 S 1270 800 1500 640" pathLength="1" />
+      <path class="day-road-done" d="M-40 760 C 260 760 300 420 560 440 S 780 800 1010 790 S 1270 800 1500 640" pathLength="1" />
+    </svg>
+    <div class="day-wrap day-route-grid">
+      <DayShot src={s.flotilla} alt={t.route.alt} class="day-route-panel" />
+      <div class="day-copy"><h2>{t.route.title}</h2><p class="day-text">{t.route.text}</p></div>
+      <DayShot src={s.flotillaMovil} alt={t.route.phoneAlt} phone class="day-route-phone" />
+    </div>
+  </section>
+
+  <section class="day-rush" data-scene data-time="780">
+    <div class="day-wrap day-rush-head">
+      <h2>{t.rush.title}</h2>
+      <div><p class="day-text">{t.rush.text}</p><p class="day-actions"><a class="day-btn" href="/runly-pos">{t.rush.cta}</a></p></div>
+    </div>
+    <div class="day-rush-screen"><DayShot src={s.caja} alt={t.rush.alt} sizes="(min-width: 900px) 94vw, 170vw" /></div>
+  </section>
+
+  <section class="day-poster" id="crear" data-scene data-time="1020">
+    <div class="day-wrap day-poster-grid">
+      <div class="day-copy"><h2>{t.poster.title}</h2><p class="day-text">{t.poster.text}</p></div>
+      <DayShot src={s.proyectos} alt={t.poster.boardAlt} class="day-poster-board" />
+      <DayShot src={s.studio} alt={t.poster.alt} class="day-poster-studio" />
+      <DayShot src={s.cartel} alt={t.poster.posterAlt} bare class="day-poster-print" sizes="(min-width: 900px) 24rem, 60vw" />
+    </div>
+  </section>
+
+  <section class="day-sunset" data-scene data-time="1200">
+    <span class="day-sun" aria-hidden="true"></span>
+    <div class="day-wrap"><h2>{t.sunset.title}</h2><p class="day-text">{t.sunset.text}</p></div>
+    <DayShot src={s.analitica} alt={t.sunset.alt} class="day-sunset-screen" />
+  </section>
+
+  <section class="day-night" id="ia" data-scene data-time="1290">
+    <span class="day-moon" aria-hidden="true"></span>
+    <div class="day-wrap day-night-grid">
+      <div class="day-copy">
+        <p class="day-question">{t.night.question}</p>
+        <h2>{t.night.title}</h2>
+        <p class="day-text">{t.night.text}</p>
+        <p class="day-actions"><a class="day-btn" href={`${prefix}/mirai`}>{t.night.cta}</a></p>
+      </div>
+      <DayShot src={s.mirai} alt={t.night.alt} phone class="day-night-phone" />
+    </div>
+  </section>
+
+  <section class="day-companies" id="acerca-de" data-scene data-time="1380" data-until="1860">
+    <div class="day-wrap">
+      <p class="day-names" aria-hidden="true">{t.companies.names.map((n) => <span>{n}</span>)}</p>
+      <div class="day-companies-grid">
+        <div class="day-copy"><h2>{t.companies.title}</h2><p class="day-text">{t.companies.text}</p></div>
+        <div class="day-stack">
+          <DayShot src={s.permisos} alt={t.companies.rolesAlt} class="day-stack-back" />
+          <DayShot src={s.empresas} alt={t.companies.alt} class="day-stack-front" sizes="(min-width: 900px) 26vw, 78vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <section class="day-modules" id="modulos">
+    <div class="day-wrap">
+      <div class="day-modules-head"><h2>{t.modules.title}</h2><p class="day-text">{t.modules.text}</p></div>
+      <ul class="day-index">
+        {modules.map((m) => <li><a href={`/documentacion/modulos/${m.id}`} data-about={m.description[locale]} style={`--c:${m.color}`}>{m.name[locale]}</a></li>)}
+      </ul>
+      <div class="day-modules-foot"><p class="day-about" data-module-about>{t.modules.hint}</p><a class="day-link" href={`${prefix}/modulos`}>{t.modules.cta}</a></div>
+    </div>
+  </section>
+
+  <section class="day-extend" id="extender">
+    <div class="day-wrap day-extend-grid">
+      <div class="day-copy"><h2>{t.extend.title}</h2><p class="day-text">{t.extend.text}</p></div>
+      <ul>{t.extend.links.map((l) => <li id={l.href.startsWith("/marketplace") ? "marketplace" : undefined}><a href={l.href}>{l.label}</a><p>{l.text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="day-start" id="implementacion">
+    <div class="day-wrap">
+      <h2>{t.start.title}</h2>
+      <ol>{t.start.steps.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="day-faq">
+    <div class="day-wrap day-faq-grid">
+      <h2>{t.faq.title}</h2>
+      <div>{t.faq.items.map((i) => <details name="faq"><summary>{i.q}</summary><p>{i.a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <div id="cierre"><slot /></div>
+</div>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)} />
+<script>import "../../lib/day";</script>

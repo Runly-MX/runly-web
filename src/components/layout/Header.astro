@@ -94,13 +94,13 @@ const mobileRoot = [
 ];
 ---
 
-<header class="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/80 backdrop-blur-md transition-all duration-300">
+<header class="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md transition-all duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-    <a aria-label="RUNLY" class="flex items-center gap-2" href={`${prefix}/`}>
+    <a aria-label="RUNLY" class="flex shrink-0 items-center gap-2" href={`${prefix}/`}>
       <img alt="RUNLY - Business in motion" class="rl-show-light h-9 w-auto object-contain" src="/brand/runly-logo-light-560.webp" width="280" height="93" />
       <img alt="" aria-hidden="true" class="rl-show-dark h-9 w-auto object-contain" src="/brand/runly-logo-dark-560.webp" width="280" height="93" />
     </a>
-    <nav class="relative hidden lg:flex items-center gap-4 xl:gap-7 text-sm font-semibold text-slate-600" id="desktopNav">
+    <nav class="relative hidden lg:flex items-center gap-3 xl:gap-7 text-[13px] xl:text-sm font-semibold text-slate-600" id="desktopNav">
       {dropdowns.map((dropdown) => (
         <button
           class="nav-trigger hover:text-runly-orange transition-colors flex items-center gap-1 whitespace-nowrap"
@@ -154,9 +154,9 @@ const mobileRoot = [
           </a>
         ))}
       </div>
-      <a class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-medium text-sm runly-gradient-btn shadow-sm whitespace-nowrap" href={`${prefix}/#contacto`}>
+      <a class="hidden md:inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-xl text-white font-medium text-sm runly-gradient-btn shadow-sm whitespace-nowrap" href={`${prefix}/#contacto`}>
         <span>{nav.requestDemo}</span>
-        <ArrowRight class="w-3.5 h-3.5" />
+        <ArrowRight class="hidden xl:block w-3.5 h-3.5" />
       </a>
       <button aria-label={locale === "es" ? "Abrir o cerrar menú" : "Toggle menu"} aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden relative p-2 text-slate-700 hover:text-runly-orange rounded-lg" id="mobileMenuBtn">
         <Menu class="menu-icon-open w-6 h-6" />

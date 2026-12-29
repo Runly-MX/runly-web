@@ -3,10 +3,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/layout/Header.astro";
 import Footer from "../../components/layout/Footer.astro";
-import HomeScenes from "../../components/home/HomeScenes.astro";
+import HomeDay from "../../components/day/HomeDay.astro";
 import ContactSection from "../../components/sections/ContactSection.astro";
 import { getDictionary } from "../../i18n";
-import { homeV2 } from "../../i18n/home-v2";
+import { homeDay } from "../../i18n/home-day";
 
 export const prerender = true;
 
@@ -14,11 +14,13 @@ const locale = "en" as const;
 const dict = getDictionary(locale);
 ---
 
-<BaseLayout title={homeV2[locale].meta.title} description={homeV2[locale].meta.description} locale={locale} path="/">
+<BaseLayout title={homeDay[locale].meta.title} description={homeDay[locale].meta.description} locale={locale} path="/">
+  <a class="day-skip" href="#contacto">{homeDay[locale].skip}</a>
   <Header locale={locale} nav={dict.nav} />
   <main>
-    <HomeScenes locale={locale} dict={dict} />
-    <ContactSection dict={dict} locale={locale} />
+    <HomeDay locale={locale}>
+      <ContactSection dict={dict} locale={locale} />
+    </HomeDay>
   </main>
   <Footer locale={locale} footer={dict.footer} />
 </BaseLayout>
