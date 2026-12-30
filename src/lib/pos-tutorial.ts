@@ -10,13 +10,13 @@ if (player && video) {
     if (n !== current) {
       current = n;
       chapters.forEach((c, i) => (i === n ? c.setAttribute("aria-current", "true") : c.removeAttribute("aria-current")));
-      const base = a.href.replace(/\.mp4$/, "");
+      const file = (ext: string) => a.href.replace(".mp4", `.${ext}`); // keeps ?v=
       const captions = video.textTracks[0]?.mode === "showing";
-      video.poster = `${base}.webp`;
+      video.poster = file("webp");
       video.setAttribute("aria-label", a.dataset.title ?? "");
-      video.querySelector("source")!.src = `${base}.mp4`;
+      video.querySelector("source")!.src = file("mp4");
       const old = video.querySelector("track")!, track = old.cloneNode() as HTMLTrackElement;
-      track.src = `${base}.vtt`; old.replaceWith(track); video.load();
+      track.src = file("vtt"); old.replaceWith(track); video.load();
       if (captions) track.track.mode = "showing";
     }
     if (play) void video.play().catch(() => undefined);
