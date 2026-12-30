@@ -8,6 +8,7 @@ import Footer from "../../components/layout/Footer.astro";
 import { getDictionary } from "../../i18n";
 import { POS_RELEASE as r, formatMB } from "../../data/runly-pos-release";
 import { Download, Printer, Inbox, ScanBarcode, Scale, Monitor, Tag } from "@lucide/astro";
+import { TUTORIAL, videoUrl } from "../../data/runly-pos-tutorial";
 import * as shot from "../../components/pos/shots";
 import "../../styles/pos.css";
 
@@ -33,7 +34,7 @@ const gear = [
 
 const faq = [
   { q: "¿Cuánto tiempo puede vender sin internet?", a: "Tú lo decides al conectar la caja: de 24 horas a 30 días. Al terminar ese plazo, un administrador entra con su cuenta y la caja sigue vendiendo." },
-  { q: "¿Qué puedo cobrar sin internet?", a: "Efectivo, con todos los productos que ya están en la caja. Tarjeta, transferencia y crédito necesitan conexión." },
+  { q: "¿Qué puedo cobrar sin internet?", a: "Efectivo, con todos los productos que ya están en la caja, y tarjeta si la terminal de tu banco funciona. Transferencia y crédito necesitan conexión." },
   { q: "¿Qué necesito para empezar?", a: "Una computadora con Windows 10 u 11 de 64 bits y una cuenta de Runly con el módulo Punto de venta. Si todavía no tienes cuenta, escríbenos y te ayudamos a abrirla." },
   { q: "¿Puedo tener varias cajas?", a: "Sí. Cada una lleva su propia serie de folios y su propio corte, y todas comparten catálogo, precios y clientes." },
   { q: "¿Pierdo algo al actualizar?", a: "No. Cierra Runly POS e instala la versión nueva encima: conserva la conexión, los PIN, la caja abierta y las ventas por enviar." },
@@ -160,6 +161,17 @@ const faq = [
       </div>
     </section>
 
+    <section class="pos-teach" aria-labelledby="tutorial">
+      <div class="pos-wrap pos-teach-grid">
+        <div>
+          <h2 id="tutorial">Míralo antes de instalarlo</h2>
+          <p class="pos-lead">{TUTORIAL.length} videos cortos te llevan de la mano: agrega tus productos, instala la caja, cobra y haz el corte. También por escrito, para tenerlo a un lado.</p>
+          <p class="mt-6"><a class="pos-link" style="color:#8db8ff" href="/runly-pos/guia">Abrir el tutorial</a></p>
+        </div>
+        <a class="pos-screen" href="/runly-pos/guia" aria-label="Ver el tutorial en video"><img src={videoUrl("05-venta", "webp")} alt="" width="1280" height="720" loading="lazy" decoding="async" /><span class="play" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2563eb" /><path d="M13 10.5v11l9-5.5z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" /></svg></span></a>
+      </div>
+    </section>
+
     <section class="pos-get" id="descargar" aria-labelledby="descargar-titulo">
       <div class="pos-wrap pos-get-grid">
         <div>
@@ -180,7 +192,7 @@ const faq = [
           <li><h3>Instala</h3><p>Abre el archivo descargado. Tarda menos de un minuto.</p></li>
           <li><h3>Conecta tu tienda</h3><p>Escribe {r.instanceUrl.replace("https://", "")} y entra con tu cuenta de administrador. Elige la sucursal, la caja y quién va a vender.</p></li>
           <li><h3>Abre la caja</h3><p>Cada persona entra con su PIN. Escribe el fondo inicial y empieza a vender.</p></li>
-          <li style="display:block" class="pos-get-more"><a class="pos-link" href="/runly-pos/guia">Guía de inicio, paso a paso</a></li>
+          <li style="display:block" class="pos-get-more"><a class="pos-link" href="/runly-pos/guia">Tutorial en video y por escrito</a></li>
         </ol>
       </div>
     </section>

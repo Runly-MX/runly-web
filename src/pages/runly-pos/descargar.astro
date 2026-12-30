@@ -1,0 +1,30 @@
+---
+// Always the current installer: Runly ERP links here (Cajas conectadas), so no address there carries a version.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/layout/Header.astro";
+import Footer from "../../components/layout/Footer.astro";
+import { getDictionary } from "../../i18n";
+import { POS_RELEASE as r, formatMB } from "../../data/runly-pos-release";
+import "../../styles/pos.css";
+
+export const prerender = true;
+const dict = getDictionary("es");
+---
+
+<BaseLayout title="Descargar Runly POS" description="Descarga el instalador de Runly POS para Windows 10 y 11." locale="es" path="/runly-pos/descargar" hasEnglish={false} noindex>
+  <Header locale="es" nav={dict.nav} />
+  <main id="contenido" class="pos">
+    <div class="pos-wrap pos-start">
+      <h1 id="titulo">Descarga Runly POS</h1>
+      <p class="pos-lead mt-6">Es para computadoras con Windows 10 u 11 de 64 bits y pesa {formatMB(r.windows.bytes)}. <a class="pos-link" href={r.windows.url}>Descargar el instalador</a></p>
+      <ol>
+        <li><span>Abre <strong>{r.windows.file}</strong> desde tus descargas.</span></li>
+        <li><span>Si Windows muestra «Windows protegió su PC», pulsa <strong>Más información</strong> y después <strong>Ejecutar de todas formas</strong>.</span></li>
+        <li><span>Pulsa <strong>Siguiente</strong> hasta terminar. Runly POS se abre solo.</span></li>
+      </ol>
+      <p class="mt-10"><a class="pos-link" href="/runly-pos/guia#conectar">Qué sigue: conecta la caja con tu Runly</a></p>
+    </div>
+  </main>
+  <Footer locale="es" footer={dict.footer} showStatus={false} />
+  <script is:inline define:vars={{ url: r.windows.url }}>if (/Windows NT/.test(navigator.userAgent)) addEventListener("load", () => setTimeout(() => { document.getElementById("titulo").textContent = "Tu descarga ya empezó"; location.assign(url); }, 600));</script>
+</BaseLayout>

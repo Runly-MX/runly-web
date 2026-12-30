@@ -1,49 +1,19 @@
 ---
-// Start guide for Runly POS on Windows. The answers mirror the register's own help (runly-erp apps/local-runtime/ui/help.js)
+// Video tutorial and written guide of Runly POS on Windows (chapters in src/data/runly-pos-tutorial.ts). The answers mirror the register's own help (runly-erp apps/local-runtime/ui/help.js)
 // and the labels its wizard shows (setup.js): keep them in step.
-import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/layout/Header.astro";
 import Footer from "../../components/layout/Footer.astro";
 import { getDictionary } from "../../i18n";
-import { POS_RELEASE as r } from "../../data/runly-pos-release";
-import * as shot from "../../components/pos/shots";
+import { TUTORIAL, TUTORIAL_UPLOADED, clock, videoUrl } from "../../data/runly-pos-tutorial";
 import "../../styles/pos.css";
 
 export const prerender = true;
 const dict = getDictionary("es");
-const host = r.instanceUrl.replace("https://", "");
-const parts = [
-  { title: "Prepara tu tienda en Runly", steps: [
-    `Entra a ${host} con tu cuenta de administrador.`,
-    "En Catálogo, revisa que tus productos tengan precio y estén a la venta en tu sucursal.",
-    "En Punto de venta > Administración, crea la caja que usará esta computadora y su serie de folios.",
-    "Da acceso al Punto de venta a las personas que van a cobrar.",
-  ], tip: "Usa una caja nueva para la computadora. Si ya cobras con una caja desde el navegador, déjala para la web." },
-  { title: "Instala Runly POS", steps: [
-    "Descarga el instalador y ábrelo.",
-    "Si Windows muestra «Windows protegió su PC», pulsa Más información y después Ejecutar de todas formas.",
-    "Al terminar, abre Runly POS desde el menú Inicio.",
-  ] },
-  { title: "Conecta la caja", steps: [
-    `En Dirección de tu Runly escribe ${host}. Entra con el correo y la contraseña de un administrador.`,
-    "Elige la sucursal, la caja y cuánto tiempo podrá vender sin internet.",
-    "Marca quién va a vender. Cada persona escribe su propio PIN, de 6 a 12 números.",
-    "Espera a que se descarguen los productos y pulsa Ir a la caja.",
-  ], tip: "La contraseña solo se usa para conectar; no se guarda en la computadora." },
-  { title: "Haz tu primera venta", image: shot.venta, alt: "Runly POS con una venta en curso", steps: [
-    "Entra con tu PIN y abre la caja con el efectivo que tengas de fondo.",
-    "Toca los productos, búscalos por nombre o pasa el lector.",
-    "Pulsa Cobrar, elige cómo pagan y confirma.",
-    "Al terminar el día, entra a Caja, cuenta el efectivo y ciérrala.",
-  ] },
-  { title: "Conecta tu impresora", image: shot.equipos, alt: "Pantalla Equipos de Runly POS", steps: [
-    "Conéctala y comprueba que aparezca en las impresoras de Windows.",
-    "Entra a Runly POS con el PIN de un supervisor y abre Equipos.",
-    "En Impresora de tickets elige la tuya y el ancho del papel, y guarda.",
-    "Pulsa Imprimir prueba y revisa el ancho, los acentos y el corte.",
-  ], tip: "Funciona con impresoras térmicas que entienden ESC/POS y con las que ya tienes instaladas en Windows." },
-];
+const total = Math.round(TUTORIAL.reduce((n, c) => n + c.seconds, 0) / 60);
+const first = TUTORIAL[0]!;
+const site = "https://runly.mx";
+const videos = { "@context": "https://schema.org", "@graph": TUTORIAL.map((c) => ({ "@type": "VideoObject", name: `${c.title} | Runly POS`, description: c.steps.join(" "), thumbnailUrl: site + videoUrl(c.file, "webp"), contentUrl: site + videoUrl(c.file, "mp4"), uploadDate: TUTORIAL_UPLOADED, duration: `PT${c.seconds}S`, inLanguage: "es-MX" })) };
 const help = [
   { q: "No hay internet", a: "Sigue cobrando en efectivo. Las ventas se guardan en la computadora y se envían solas cuando vuelve la conexión." },
   { q: "Hay ventas por enviar", a: "Revisa el internet, entra a Conexión y pulsa Actualizar ahora. Mientras aparezcan ahí, están a salvo en la computadora." },
@@ -54,23 +24,42 @@ const help = [
 ];
 ---
 
-<BaseLayout title="Guía de inicio | Runly POS" description="Instala Runly POS en Windows, conéctalo a tu tienda, haz tu primera venta y configura la impresora, paso a paso." locale="es" path="/runly-pos/guia" hasEnglish={false}>
+<BaseLayout title="Tutorial de Runly POS: instala, conecta y vende" description="Video y pasos por escrito para instalar Runly POS en Windows, agregar productos, conectar la caja, cobrar tu primera venta y hacer el corte." locale="es" path="/runly-pos/guia" hasEnglish={false}>
   <Header locale="es" nav={dict.nav} />
   <main id="contenido" class="pos">
+    <section class="pos-class" aria-labelledby="tutorial">
+      <div class="pos-wrap">
+        <h1 id="tutorial">De cero a tu primera venta</h1>
+        <p class="pos-lead">{TUTORIAL.length} videos cortos, {total} minutos en total. Míralos seguidos o abre solo el que necesitas. Abajo están los mismos pasos por escrito.</p>
+        <div class="pos-player" data-player>
+          <video controls playsinline preload="metadata" poster={videoUrl(first.file, "webp")} width="1920" height="1080" aria-label={first.title}>
+            <source src={videoUrl(first.file, "mp4")} type="video/mp4" />
+            <track kind="captions" srclang="es" label="Español" src={videoUrl(first.file, "vtt")} />
+          </video>
+          <ol>
+            {TUTORIAL.map((c, i) => (
+              <li><a href={videoUrl(c.file, "mp4")} data-chapter={i} data-title={c.title} data-id={c.id} aria-current={i === 0 ? "true" : undefined}><span>{c.title}</span><time datetime={`PT${c.seconds}S`}>{clock(c.seconds)}</time></a></li>
+            ))}
+          </ol>
+        </div>
+        <p class="pos-class-get"><a href="/runly-pos/descargar" class="pos-btn">Descargar Runly POS</a><span>Windows 10 u 11 de 64 bits. Necesitas la cuenta de un administrador de Runly.</span></p>
+      </div>
+    </section>
     <div class="pos-wrap pos-guide">
-      <h1>De cero a tu primera venta</h1>
-      <p class="pos-lead mt-6 mb-14">Necesitas una computadora con Windows 10 u 11 y la cuenta de un administrador de Runly. <a class="pos-link" style="white-space:nowrap" href={r.windows.url}>Descargar Runly POS</a></p>
-      {parts.map((p) => (
-        <section>
-          <h2>{p.title}</h2>
+      {TUTORIAL.map((c, i) => (
+        <section id={c.id}>
+          <div class="pos-guide-head">
+            <h2>{c.title}</h2>
+            <p>{c.where}</p>
+            <a class="pos-watch" href={videoUrl(c.file, "mp4")} data-chapter={i}>Ver en video, {clock(c.seconds)}</a>
+          </div>
           <div>
-            <ol>{p.steps.map((s) => <li>{s}</li>)}</ol>
-            {p.tip && <p class="tip">{p.tip}</p>}
-            {p.image && <div class="pos-screen"><Image src={p.image} alt={p.alt!} class="pos-shot" widths={[720, 1440, 2160]} sizes="(min-width: 900px) 48rem, 92vw" /></div>}
+            <ol>{c.steps.map((s) => <li>{s}</li>)}</ol>
+            {c.tip && <p class="tip">{c.tip}</p>}
           </div>
         </section>
       ))}
-      <section>
+      <section id="ayuda">
         <h2>Si algo te detiene</h2>
         <div class="pos-faq-list" style="margin:0">{help.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
           <p class="pos-text mt-6">También está dentro de Runly POS, en Ayuda, y funciona sin internet. <a class="pos-link" href="/#contacto">Escríbenos</a> si no lo resuelves.</p></div>
@@ -78,4 +67,6 @@ const help = [
     </div>
   </main>
   <Footer locale="es" footer={dict.footer} showStatus={false} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(videos)} />
 </BaseLayout>
+<script>import "../../lib/pos-tutorial";</script>
