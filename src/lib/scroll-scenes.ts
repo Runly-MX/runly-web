@@ -1,16 +1,22 @@
 // Scroll progress for storytelling pages. Every scene gets --p (0 to 1); a scene marked "pin" advances while it is stuck.
 // Progress eases toward the scroll position so parallax stays smooth with a stepped mouse wheel; the scroll itself is native.
+// On touch there is no easing (the page must stay glued to the finger); with `native` CSS scroll timelines move everything and --p is not written.
 // With reduced motion nothing is set: the CSS default (--p: 1 or a still layout) shows everything.
-interface Options { root: HTMLElement; attr: string; live: string; ease?: number; onFrame?: (progress: Map<HTMLElement, number>) => void }
+interface Options { root: HTMLElement; attr: string; live: string; ease?: number; native?: boolean; onFrame?: (progress: Map<HTMLElement, number>) => void }
 
-export function startScenes({ root, attr, live, ease = 1, onFrame }: Options) {
+export function startScenes({ root, attr, live, ease = 1, native = false, onFrame }: Options) {
+  const touch = window.matchMedia("(pointer: coarse)").matches;
+  if (touch) ease = 1;
+  // The browser bar of a phone hides while scrolling: only a change of width is a new screen there, or the scenes would jump.
+  let vw = window.innerWidth, vh = window.innerHeight;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   const scenes = Array.from(root.querySelectorAll<HTMLElement>(`[${attr}]`));
   const shown = new Map<HTMLElement, number>();
   let raf = 0;
   const paint = () => {
     raf = 0;
-    const vh = window.innerHeight;
+    if (!touch || window.innerWidth !== vw) { vw = window.innerWidth; vh = window.innerHeight; }
+    if (native) { onFrame?.(shown); return; }
     // Read every position first, then write: no layout thrashing.
     const targets = scenes.map((el) => {
       const r = el.getBoundingClientRect();

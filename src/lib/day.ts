@@ -8,6 +8,8 @@ if (day) {
   let last = "";
   startScenes({
     root: day, attr: "data-scene", live: "is-live", ease: 0.16,
+    // Same condition as the scroll timelines in day.css.
+    native: window.matchMedia("(pointer: coarse)").matches && CSS.supports("animation-timeline: view()"),
     onFrame: () => {
       if (!clock) return;
       // The time on the clock is interpolated between the scenes around the middle of the screen.
@@ -23,6 +25,13 @@ if (day) {
       if (text !== last) { clock.textContent = text; last = text; }
     },
   });
+
+  // Once the page is open, fetch the rest of the captures: waiting until each one shows up is too late for a quick swipe.
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const fetchAhead = () => day.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => { img.loading = "eager"; });
+  if (!connection?.saveData) {
+    if (document.readyState === "complete") fetchAhead(); else window.addEventListener("load", fetchAhead, { once: true });
+  }
 
   const about = day.querySelector<HTMLElement>("[data-module-about]");
   if (about) {

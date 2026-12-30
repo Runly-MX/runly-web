@@ -101,8 +101,14 @@ html[data-theme="dark"] .day-phone { border-color: #2a3a63; }
 }
 .is-live .day-track li { width: var(--w); flex: none; }
 @media (max-width: 899px) {
-  .is-live .day-track { --w: min(82vw, calc((100svh - 24rem) * 0.85)); --gap: 1.75rem; }
-  .is-live .day-coffee { height: 320svh; }
+  /* On a phone the steps pile up like sheets instead of travelling sideways: sticky is native, so it never trails the finger. */
+  .day .is-live .day-coffee, .is-live .day-coffee { height: auto; padding-block: 3rem 4rem; }
+  .is-live .day-coffee-pin { position: static; height: auto; padding-top: 0; overflow: visible; display: block; }
+  .is-live .day-track { display: grid; gap: 40svh; width: auto; transform: none; padding-inline: var(--side); margin-top: 2rem; }
+  .is-live .day-track li { width: auto; position: sticky; top: calc(5.75rem + var(--i) * 0.7rem); padding: 0.75rem 0.75rem 1.5rem; border-radius: 1.25rem; background: var(--sheet, var(--h2)); box-shadow: 0 -0.75rem 2rem -0.75rem rgb(11 19 43 / 0.3), var(--lift); }
+  .day-track li:nth-child(2) { --sheet: var(--h7); } .day-track li:nth-child(3) { --sheet: var(--h5); }
+  .is-live .day-track li > div:last-child { padding-inline: 0.5rem; }
+  .is-live .day-track .day-screen { box-shadow: none; } .is-live .day-track .day-screen img { width: 100%; height: min(100vw, calc(100svh - 21rem)); aspect-ratio: auto; }
   .day-track .day-screen img { aspect-ratio: 0.9; object-fit: cover; object-position: 74% 0; }
   .day-track li:nth-child(2) .day-screen img { object-position: 38% 0; }
   .day-track li:nth-child(3) .day-screen img { object-position: 45% 0; }
@@ -239,12 +245,44 @@ html[data-theme="dark"] .day-sunset .day-sun { background: linear-gradient(#a63c
 .day-note { border-radius: 0.6rem; padding: 1rem; font-weight: 600; } .day-note-ok { background: #d3f5e2; color: #0b4a2b; } .day-note-bad { background: #ffe0dc; color: #7d1408; }
 /* A phone on its side: nothing pinned, whole screens instead of square crops. */
 @media (max-height: 560px) {
-  .is-live .day-coffee { height: auto; padding-block: 3rem; overflow: clip; }
+  .day .is-live .day-coffee, .is-live .day-coffee { height: auto; padding-block: 3rem; overflow: clip; }
   .is-live .day-coffee-pin { position: static; height: auto; padding-top: 0; overflow: visible; }
   .is-live .day-track { display: grid; width: auto; transform: none; gap: 3rem; margin-top: 2rem; }
-  .is-live .day-track li { width: auto; }
+  .is-live .day-track li { width: auto; position: static; } .is-live .day-track .day-screen img { height: auto; }
   .day .day-screen img { aspect-ratio: auto; object-fit: fill; }
   .day-rush-screen { width: 94vw; margin-inline: auto; } .is-live .day-rush-screen { transform: none; }
   .day-hero-stage .day-screen { width: 82vw; } .is-live .day-hero-stage .day-screen { transform: none; }
+}
+
+/* Touch screens: the browser itself ties each movement to the scroll, off the main thread. Same paths as the --p formulas above (value at 0 and at 1).
+   Longhands on purpose: the CSS minifier folds the timeline into the `animation` shorthand, which browsers reject. */
+@keyframes day-y { from { transform: translate3d(0, var(--from), 0); } to { transform: translate3d(0, var(--to), 0); } }
+@keyframes day-x { from { transform: translate3d(var(--from), 0, 0); } to { transform: translate3d(var(--to), 0, 0); } }
+@keyframes day-grow { from { transform: scale(0.8); } to { transform: none; } }
+@keyframes day-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@supports (animation-timeline: view()) {
+  @media (pointer: coarse) {
+    .is-live [data-scene] { view-timeline: --scene block; }
+    .is-live :is(.day-sun, .day-moon, .day-morning-phone, .day-route-phone, .day-poster-print, .day-stack-front) { animation-name: day-y; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --scene; }
+    .is-live .day-hero-stage .day-sun { --d: clamp(16rem, 34vw, 32rem); --from: calc(0.62 * var(--d)); --to: calc(-0.38 * var(--d)); }
+    .is-live .day-morning-phone { --from: 7rem; --to: -7rem; } .is-live .day-route-phone { --from: 8rem; --to: -8rem; }
+    .is-live .day-poster-print { --from: 8.8rem; --to: -7.2rem; } .is-live .day-moon { --from: 11rem; --to: -11rem; }
+    .is-live .day-stack-front { --from: 4.5rem; --to: -4.5rem; } .is-live .day-sunset .day-sun { --from: -14rem; --to: 26rem; }
+    .is-live .day-names span { animation-name: day-x; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --scene; --from: 11vw; --to: -11vw; } .is-live .day-names span:last-child { --from: -5vw; --to: 17vw; }
+    .is-live .day-road-done { animation-name: day-draw; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --scene; animation-range: cover 15% cover 84%; }
+  }
+  @media (pointer: coarse) and (max-width: 899px) {
+    .is-live .day-sunset .day-sun { --from: -9.1rem; --to: 16.9rem; }
+  }
+  @media (pointer: coarse) and (max-width: 899px) and (min-height: 561px) {
+    .is-live .day-hero-stage .day-screen, .is-live .day-rush-screen { animation-name: day-x; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --scene; }
+    .is-live .day-hero-stage .day-screen { --from: 31.5vw; --to: -38.5vw; }
+    .is-live .day-rush-screen { --from: 0vw; --to: -93vw; animation-range: cover 20% cover 58.5%; }
+  }
+  @media (pointer: coarse) and (min-width: 900px) and (min-height: 561px) {
+    .is-live .day-poster-board { animation-name: day-y; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --scene; --from: -4.5rem; --to: 4.5rem; }
+    .is-live .day-rush-screen { animation-name: day-grow; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --scene; animation-range: cover 12% cover 50.5%; }
+    .is-live .day-track { animation-name: day-x; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --scene; animation-range: contain 6% contain 92%; --from: 0px; --to: calc(-1 * max(0px, 3 * var(--w) + 2 * var(--gap) + 2 * var(--pad) - 100vw)); }
+  }
 }
 @media (prefers-reduced-motion: reduce) { .day *, .day *::before, .day *::after { transition: none !important; } }
