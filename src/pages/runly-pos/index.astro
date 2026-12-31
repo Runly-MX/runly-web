@@ -1,6 +1,6 @@
 ---
 // Runly POS product page. Spanish only, like Runly Developer. The build offered comes from src/data/runly-pos-release.ts; every
-// screenshot is the real product with a fictitious store. Android has no public build yet: do not offer a download until it has.
+// screenshot is the real product with a fictitious store. The Android build is public as a test version.
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/layout/Header.astro";
@@ -38,7 +38,7 @@ const faq = [
   { q: "¿Qué necesito para empezar?", a: "Una computadora con Windows 10 u 11 de 64 bits y una cuenta de Runly con el módulo Punto de venta. Si todavía no tienes cuenta, escríbenos y te ayudamos a abrirla." },
   { q: "¿Puedo tener varias cajas?", a: "Sí. Cada una lleva su propia serie de folios y su propio corte, y todas comparten catálogo, precios y clientes." },
   { q: "¿Pierdo algo al actualizar?", a: "No. Cierra Runly POS e instala la versión nueva encima: conserva la conexión, los PIN, la caja abierta y las ventas por enviar." },
-  { q: "¿Funciona en mi teléfono?", a: "La web de Runly ya cobra desde el navegador del teléfono. La aplicación para Android viene en camino." },
+  { q: "¿Funciona en mi teléfono?", a: "La web de Runly ya cobra desde el navegador del teléfono. También hay una aplicación para Android en versión de prueba." },
 ];
 ---
 
@@ -131,7 +131,7 @@ const faq = [
         <div class="pos-trio">
           <div><h3>Windows, para el mostrador</h3><p class="pos-text">Con fotos para tocar o en modo teclado para ir más rápido. Es la que vende sin internet.</p></div>
           <div><h3>Web, para mesas y oficina</h3><p class="pos-text">Sin instalar nada: caja, mesas, comandas y cocina desde el navegador de cualquier equipo.</p></div>
-          <div><h3>Android, en camino</h3><p class="pos-text">La misma caja en teléfono y tableta, con la cámara como lector. <a class="pos-link" href="/#contacto">Avísame cuando salga</a></p></div>
+          <div><h3>Android, en prueba</h3><p class="pos-text">La misma caja en teléfono y tableta, con la cámara como lector. <a class="pos-link" href="/runly-pos/descargar#android">Descargar la versión de prueba</a></p></div>
         </div>
       </div>
     </section>

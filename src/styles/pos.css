@@ -215,6 +215,13 @@ html[data-theme="dark"] .pos {
 .pos-start ol { margin: 2.5rem 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 1.1rem; max-width: 44rem; }
 .pos-start li { counter-increment: s; display: grid; grid-template-columns: 2.25rem 1fr; font-size: 1.125rem; line-height: 1.6; }
 .pos-start li::before { content: counter(s); font-weight: 900; color: var(--blue-ink); }
+.pos-start section { margin-top: clamp(3rem, 6vw, 5rem); scroll-margin-top: 6rem; }
+.pos-start h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.pos-start section .pos-lead { margin-top: 0.75rem; }
+.pos-start .pos-btn { margin-top: 1.5rem; }
+.pos-start .meta { margin-top: 0.75rem; color: var(--soft); }
+.pos-start section > .pos-text { margin-top: 1.5rem; max-width: 44rem; }
+.pos-start > p:last-child { margin-top: 3rem; }
 /* Teaser on the product page. */
 .pos-teach { background: #0b1520; color: #edf3f9; padding-block: clamp(4.5rem, 8vw, 8rem); }
 .pos-teach .pos-lead { color: #b4c3d3; margin-top: 1.25rem; }

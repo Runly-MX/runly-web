@@ -1,5 +1,6 @@
 ---
 // Always the current installer: Runly ERP links here (Cajas conectadas), so no address there carries a version.
+import { Download } from "@lucide/astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/layout/Header.astro";
 import Footer from "../../components/layout/Footer.astro";
@@ -11,20 +12,38 @@ export const prerender = true;
 const dict = getDictionary("es");
 ---
 
-<BaseLayout title="Descargar Runly POS" description="Descarga el instalador de Runly POS para Windows 10 y 11." locale="es" path="/runly-pos/descargar" hasEnglish={false} noindex>
+<BaseLayout title="Descargar Runly POS" description="Descarga Runly POS para Windows 10 y 11, o la versión de prueba para Android." locale="es" path="/runly-pos/descargar" hasEnglish={false} noindex>
   <Header locale="es" nav={dict.nav} />
   <main id="contenido" class="pos">
     <div class="pos-wrap pos-start">
       <h1 id="titulo">Descarga Runly POS</h1>
-      <p class="pos-lead mt-6">Es para computadoras con Windows 10 u 11 de 64 bits y pesa {formatMB(r.windows.bytes)}. <a class="pos-link" href={r.windows.url}>Descargar el instalador</a></p>
-      <ol>
-        <li><span>Abre <strong>{r.windows.file}</strong> desde tus descargas.</span></li>
-        <li><span>Si Windows muestra «Windows protegió su PC», pulsa <strong>Más información</strong> y después <strong>Ejecutar de todas formas</strong>.</span></li>
-        <li><span>Pulsa <strong>Siguiente</strong> hasta terminar. Runly POS se abre solo.</span></li>
-      </ol>
-      <p class="mt-10"><a class="pos-link" href="/runly-pos/guia#conectar">Qué sigue: conecta la caja con tu Runly</a></p>
+      <section id="windows" aria-labelledby="windows-titulo">
+        <h2 id="windows-titulo">Para Windows</h2>
+        <p class="pos-lead">Computadoras con Windows 10 u 11 de 64 bits.</p>
+        <a class="pos-btn" href={r.windows.url}><Download class="h-5 w-5" aria-hidden="true" /> Descargar para Windows</a>
+        <p class="meta">{formatMB(r.windows.bytes)}, versión {r.version}</p>
+        <ol>
+          <li><span>Abre <strong>{r.windows.file}</strong> desde tus descargas.</span></li>
+          <li><span>Si Windows muestra «Windows protegió su PC», pulsa <strong>Más información</strong> y después <strong>Ejecutar de todas formas</strong>.</span></li>
+          <li><span>Pulsa <strong>Siguiente</strong> hasta terminar. Runly POS se abre solo.</span></li>
+        </ol>
+      </section>
+      <section id="android" aria-labelledby="android-titulo">
+        <h2 id="android-titulo">Para Android, versión de prueba</h2>
+        <p class="pos-lead">Teléfonos y tabletas con Android 7 o posterior. Úsala para probar, todavía no para atender clientes.</p>
+        <a class="pos-btn" href={r.android.url}><Download class="h-5 w-5" aria-hidden="true" /> Descargar para Android</a>
+        <p class="meta">{formatMB(r.android.bytes)}, versión {r.android.version}</p>
+        <ol>
+          <li><span>Descárgala desde tu teléfono y abre el archivo en <strong>Descargas</strong>.</span></li>
+          <li><span>Si Android lo pide, permite <strong>instalar apps desconocidas</strong> y vuelve atrás.</span></li>
+          <li><span>Pulsa <strong>Instalar</strong>. Si Play Protect avisa, elige <strong>Más detalles</strong> y <strong>Instalar de todos modos</strong>: la app todavía no está en Google Play.</span></li>
+          <li><span>Conéctala a una caja nueva, creada solo para el teléfono.</span></li>
+        </ol>
+        <p class="pos-text">Antes de desinstalarla, revisa que diga «En línea». Desinstalar borra las ventas que no se hayan enviado.</p>
+      </section>
+      <p><a class="pos-link" href="/runly-pos/guia#conectar">Qué sigue: conecta la caja con tu Runly</a></p>
     </div>
   </main>
   <Footer locale="es" footer={dict.footer} showStatus={false} />
-  <script is:inline define:vars={{ url: r.windows.url }}>if (/Windows NT/.test(navigator.userAgent)) addEventListener("load", () => setTimeout(() => { document.getElementById("titulo").textContent = "Tu descarga ya empezó"; location.assign(url); }, 600));</script>
+  <script is:inline define:vars={{ url: r.windows.url }}>if (/Windows NT/.test(navigator.userAgent) && location.hash !== "#android") addEventListener("load", () => setTimeout(() => { document.getElementById("titulo").textContent = "Tu descarga ya empezó"; location.assign(url); }, 600));</script>
 </BaseLayout>
