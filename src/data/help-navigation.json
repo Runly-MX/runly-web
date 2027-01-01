@@ -91,6 +91,10 @@
       "icon": "Truck"
     },
     {
+      "path": "/app/m/runly.fleet/logbook",
+      "icon": "Route"
+    },
+    {
       "path": "/app/m/runly.fleet/insurance",
       "icon": "ShieldCheck"
     },

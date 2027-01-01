@@ -1,6 +1,6 @@
 {
   "source": "runly/docs/developers",
-  "revision": "918bbce2697317d7f8beaa779dd8ca83f12733d1",
+  "revision": "2a50ef900b4d8ba1036a13e6f61616972d530f5a",
   "dirty": false,
   "files": {
     "acciones.md": "f01c50ce26d0f9425321dbad680d880b49045f7088e9ec107377ff1bc868c1f1",
@@ -13,7 +13,7 @@
     "componentes.md": "9b9bbd38b59a5496b1d0e906152f550d85f69f73632972761b857d62d93a52e1",
     "conexiones.md": "0a93e0715ddcfc95a7296c01c24066612cf2536b565274f01ad0bbdd77bb8f0f",
     "datos-inteligentes.md": "1b6f6ccb9b3dbe98479573094dd1687e3d693828e11665d61da5bd8a3a8fa74a",
-    "diseno-de-pantallas.md": "3f685b914a548ec77c874b91d36cc14693fc72c25d4ac4b4b845d0c328ba90a3",
+    "diseno-de-pantallas.md": "36f06cab74a7cceca568ff2deff33ad7f96f0d2b630b07d69dceeafa402523b5",
     "enlaces-publicos.md": "9378127f0e5ec8f164d240d5d81cbef206daec6ac3dda85a1f7f6a46289afcf8",
     "flujo-zip.md": "a002e0fc9b0cb2eee6828b3da1604850f753768afaf29eec50834072a0109e44",
     "ia.md": "c0d7a0fed0a8535cdfa575aa8cf3bd705b67ee5e2f5e10fbf2f626822443ab0a",
@@ -24,7 +24,7 @@
     "paginas.md": "97731e5cf8e279a31a62e82da3f4e4c9a87e5241015588563f1342eb9f0f09d8",
     "pantallas-react.md": "edd0665247dff8cecaad129c9a95c01bbedf75bb1baaec78df22eeca5b53873c",
     "relaciones.md": "d406a832bfa144f38f80bb16a59f862d00bfd17ce03bdf41fff60c9a28c2968f",
-    "servicios-y-eventos.md": "59a449dc0b8bb3291a59464a5695728b3422aec54a3ac5469ca7af086bcddaea",
+    "servicios-y-eventos.md": "25f096d85ee864e8c8cf1c69dbc07f2c23ea96dc25bbce04beedda3bb92c2e56",
     "solucion-problemas.md": "edd56fc008779d78140a9d263ec2c126b053cf874c3933572e0b83323d3dd923",
     "studio-template-package.md": "5fffe41c79bb754876bd81f14cfb082336b79785523beb60997033e937ac7674",
     "website-template-package.md": "eeb6ae977956b67be5990ad091ffac3d108f4f227b050e4c574fbe8c3bf29117"
