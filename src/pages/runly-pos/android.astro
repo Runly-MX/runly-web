@@ -7,6 +7,7 @@ import Header from "../../components/layout/Header.astro";
 import Footer from "../../components/layout/Footer.astro";
 import { getDictionary } from "../../i18n";
 import { POS_RELEASE as r, formatMB } from "../../data/runly-pos-release";
+import { ANDROID_TUTORIAL, ANDROID_UPLOADED, clock, videoUrl } from "../../data/runly-pos-tutorial";
 import { Download } from "@lucide/astro";
 import * as shot from "../../components/pos/shots";
 import { qr, ean } from "../../components/pos/android-codes";
@@ -15,6 +16,9 @@ import "../../styles/pos-android.css";
 
 export const prerender = true;
 const dict = getDictionary("es");
+const first = ANDROID_TUTORIAL[0]!;
+const site = "https://runly.mx";
+const videos = { "@context": "https://schema.org", "@graph": ANDROID_TUTORIAL.map((c) => ({ "@type": "VideoObject", name: `${c.title} | Runly POS para Android`, description: c.steps.join(" "), thumbnailUrl: site + videoUrl(c.file, "webp"), contentUrl: site + videoUrl(c.file, "mp4"), uploadDate: ANDROID_UPLOADED, duration: `PT${c.seconds}S`, inLanguage: "es-MX" })) };
 const phone = { widths: [390, 780], sizes: "(min-width: 900px) 20rem, 70vw" };
 
 const steps = [
@@ -104,9 +108,9 @@ const faq = [
           <h2 id="instalar-titulo">Instálala en cuatro pasos</h2>
           <ol>
             <li><h3>Descarga</h3><p>Abre esta página en tu teléfono y pulsa <strong>Descargar para Android</strong>.</p></li>
-            <li><h3>Permite la instalación</h3><p>Abre el archivo desde <strong>Descargas</strong>. Si Android lo pide, permite <strong>instalar apps desconocidas</strong> y vuelve atrás.</p></li>
-            <li><h3>Instala</h3><p>Pulsa <strong>Instalar</strong>. Si Play Protect avisa, elige <strong>Más detalles</strong> y luego <strong>Instalar de todos modos</strong>: la app todavía no está en Google Play.</p></li>
-            <li><h3>Conecta tu tienda</h3><p>Escribe {r.instanceUrl.replace("https://", "")}, entra con tu cuenta de administrador y elige una caja nueva, solo para ese teléfono.</p></li>
+            <li><h3>Permite la instalación</h3><p>Abre el archivo desde <strong>Descargas</strong>. La primera vez pulsa <strong>Configuración</strong> y activa <strong>Confiar en esta fuente</strong>.</p></li>
+            <li><h3>Instala</h3><p>Pulsa <strong>Instalar</strong>. Si Google recomienda analizar la app, pulsa <strong>Analizar app</strong>: sale porque todavía no está en Google Play.</p></li>
+            <li><h3>Conecta tu tienda</h3><p>Escribe {r.instanceUrl.replace("https://", "")}, entra con tu correo o tu usuario de administrador y elige una caja nueva, solo para ese teléfono.</p></li>
           </ol>
           <a href={r.android.url} class="pos-btn"><Download class="h-5 w-5" aria-hidden="true" /> Descargar para Android</a>
           <p class="meta">{formatMB(r.android.bytes)}, versión de prueba {r.android.version}</p>
@@ -116,6 +120,27 @@ const faq = [
           </details>
         </div>
         <div class="pos-phone"><Image src={shot.androidConectar} alt="Pantalla para conectar la caja con la dirección de tu Runly y la cuenta del administrador" class="pos-shot" {...phone} /></div>
+      </div>
+    </section>
+
+    <section class="pos-class pa-class" id="videos" aria-labelledby="videos-titulo">
+      <div class="pos-wrap">
+        <h2 id="videos-titulo">Míralo paso a paso</h2>
+        <p class="pos-lead">{ANDROID_TUTORIAL.length} videos de un minuto: instala la app, conéctala y haz tu primera venta.</p>
+        <div class="pos-player" data-player>
+          <video controls playsinline preload="metadata" poster={videoUrl(first.file, "webp")} width="1920" height="1080" aria-label={first.title}>
+            <source src={videoUrl(first.file, "mp4")} type="video/mp4" />
+            <track kind="captions" srclang="es" label="Español" src={videoUrl(first.file, "vtt")} />
+          </video>
+          <ol>
+            {ANDROID_TUTORIAL.map((c, i) => (
+              <li><a href={videoUrl(c.file, "mp4")} data-chapter={i} data-title={c.title} data-id={c.id} aria-current={i === 0 ? "true" : undefined}><span>{c.title}</span><time datetime={`PT${c.seconds}S`}>{clock(c.seconds)}</time></a></li>
+            ))}
+          </ol>
+        </div>
+        <div class="pos-faq-list pa-written">
+          {ANDROID_TUTORIAL.map((c) => <details id={c.id}><summary>{c.title}, por escrito</summary><p>{c.where}.</p><ol>{c.steps.map((t) => <li>{t}</li>)}</ol>{c.tip && <p>{c.tip}</p>}</details>)}
+        </div>
       </div>
     </section>
 
@@ -135,5 +160,7 @@ const faq = [
     </section>
   </main>
   <Footer locale="es" footer={dict.footer} showStatus={false} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(videos)} />
 </BaseLayout>
+<script>import "../../lib/pos-tutorial";</script>
 <script>import "../../lib/pos-scenes";</script>

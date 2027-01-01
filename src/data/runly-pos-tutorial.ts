@@ -56,6 +56,29 @@ export const TUTORIAL: TutorialChapter[] = [
   ] },
 ];
 
+// The Android chapters (/runly-pos/android): filmed from the real app, same store.
+export const ANDROID_UPLOADED = "2026-12-31";
+export const ANDROID_TUTORIAL: TutorialChapter[] = [
+  { id: "instalar-android", file: "11-android-instalar", seconds: 69, title: "Descarga e instala la app", where: "En tu teléfono o tableta", steps: [
+    "Abre esta página en tu teléfono y pulsa Descargar para Android. Si el navegador te avisa, confirma la descarga.",
+    "Abre Descargas y toca el archivo de Runly POS.",
+    "La primera vez, Android te pide permiso. Pulsa Configuración y activa Confiar en esta fuente; en algunos teléfonos dice Permitir desde esta fuente.",
+    "Pulsa Instalar. Si Google recomienda analizar la app, pulsa Analizar app: es una revisión de seguridad y tarda un momento.",
+  ], tip: "Para actualizar, instala la versión nueva encima: conserva tus ventas y tus PIN." },
+  { id: "conectar-android", file: "12-android-conectar", seconds: 71, title: "Conecta tu teléfono como caja", where: "Una sola vez y con internet", steps: [
+    `Crea en Runly una caja nueva para el teléfono, en Punto de venta > Administración > Cajas. En el teléfono escribe ${host}; no hace falta poner https.`,
+    "Entra con el correo o el nombre de usuario de un administrador y su contraseña, y pulsa Conectar.",
+    "Elige la sucursal, la caja y cuántos días podrá vender sin internet. Pulsa Continuar.",
+    "Marca quién va a cobrar. Cada persona escribe su PIN, de 6 a 12 números, dos veces. Pulsa Conectar esta caja y después Ir a la caja.",
+  ], tip: "Cada equipo lleva su propia caja: no uses la de otra computadora." },
+  { id: "vender-android", file: "13-android-vender", seconds: 70, title: "Escanea y cobra con tu teléfono", where: "En Runly POS para Android", steps: [
+    "Toca la foto del producto, o toca el botón de la cámara. La primera vez, acepta el permiso.",
+    "Pon el código de barras o QR dentro del recuadro. La caja lee únicamente ese código, aunque haya otros alrededor.",
+    "Cierra la cámara, toca Cobrar y escribe con cuánto te pagan. La caja calcula el cambio.",
+    "Toca Confirmar cobro y entrega el ticket. Sin internet funciona igual: las ventas se envían solas cuando regresa.",
+  ], tip: "Para tickets en papel, un supervisor conecta la impresora en Equipos, por Wi-Fi o Bluetooth." },
+];
+
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 // `v` changes when the videos are made again, so nobody keeps an old one from the browser cache (v2: new narration).
 export const videoUrl = (file: string, ext: "mp4" | "vtt" | "webp") => `/videos/runly-pos/${file}.${ext}?v=2`;

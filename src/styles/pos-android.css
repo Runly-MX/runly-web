@@ -92,3 +92,7 @@ html[data-theme="dark"] .pa-code svg { fill: #17283a; }
 @media (min-width: 760px) { .pos .pa-before dl div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } .pos .pa-before dd { grid-column: 2; } }
 .pa-more { display: inline-flex; align-items: center; min-height: 2.75rem; }
 @media (min-width: 1280px) { .pa-stage .pa-back { margin-right: -18%; } }
+
+/* The three videos of the app, and the same steps in writing. */
+.pa-class .pa-written { --line: #22344a; --soft: #b4c3d3; max-width: none; margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+.pa-written ol { display: grid; gap: 0.6rem; max-width: 44rem; margin: 0 0 1rem; padding-left: 1.4rem; list-style: decimal; color: #dbe6f3; line-height: 1.6; }

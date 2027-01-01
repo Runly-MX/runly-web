@@ -204,6 +204,7 @@ html[data-theme="dark"] .pos {
 .pos-player a[aria-current="true"] { background: #1d4ed8; color: #fff; } .pos-player a[aria-current="true"]::before { color: #fff; }
 .pos-player time { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.95rem; }
 @media (min-width: 1100px) { .pos-player { grid-template-columns: minmax(0, 1fr) 21rem; align-items: center; gap: 1.75rem; } }
+.pos-class-get span a { color: #8db8ff; text-decoration: underline; text-underline-offset: 0.25em; }
 .pos-class-get { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.25rem; color: #b4c3d3; } .pos-class-get span { max-width: 30rem; line-height: 1.5; }
 .pos-guide-head p { margin-top: 0.75rem; color: var(--soft); font-size: 1.0625rem; }
 .pos-watch { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; margin-top: 0.75rem; color: var(--blue-ink); font-weight: 800; }
