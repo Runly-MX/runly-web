@@ -18,6 +18,7 @@ import {
   Braces,
   Store,
   MonitorSmartphone,
+  Smartphone,
 } from "@lucide/astro";
 import type { NavDictionary } from "../../i18n/types";
 import NavMenuItem from "./NavMenuItem.astro";
@@ -43,6 +44,7 @@ const productLinks = [
   { href: `${prefix}/arquitectura`, label: nav.rm3, description: nav.descriptions.rm3, icon: Layers },
   { href: `${prefix}/mirai`, label: nav.mirai, description: nav.descriptions.mirai, icon: Sparkles, badge: "IA" },
   { href: "/runly-pos", label: "Runly POS", description: locale === "es" ? "El punto de venta para tu tienda: cobra con o sin internet, en Windows y en la web." : "Point of sale for your store: sell online or offline, on Windows and the web (in Spanish).", icon: MonitorSmartphone },
+  { href: "/runly-pos/android", label: locale === "es" ? "Runly POS para Android" : "Runly POS for Android", description: locale === "es" ? "Descarga la caja para tu teléfono o tableta." : "Download the register for your phone or tablet (in Spanish).", icon: Smartphone },
 ];
 
 // Marketplace is its own menu: official modules live under "Producto"; this

@@ -220,7 +220,7 @@ html[data-theme="dark"] .pos {
 .pos-start section .pos-lead { margin-top: 0.75rem; }
 .pos-start .pos-btn { margin-top: 1.5rem; }
 .pos-start .meta { margin-top: 0.75rem; color: var(--soft); }
-.pos-start section > .pos-text { margin-top: 1.5rem; max-width: 44rem; }
+.pos-start section .pos-text { margin-top: 1.5rem; max-width: 44rem; }
 .pos-start > p:last-child { margin-top: 3rem; }
 /* Teaser on the product page. */
 .pos-teach { background: #0b1520; color: #edf3f9; padding-block: clamp(4.5rem, 8vw, 8rem); }
@@ -229,3 +229,14 @@ html[data-theme="dark"] .pos {
 .pos-teach .pos-screen { position: relative; display: block; } .pos-teach img { display: block; width: 100%; height: auto; }
 .pos-teach .play { position: absolute; inset: 0; display: grid; place-items: center; } .pos-teach .play svg { width: clamp(4rem, 8vw, 6.5rem); height: auto; filter: drop-shadow(0 0.75rem 1.5rem rgb(5 11 18 / 0.5)); transition: transform 0.25s; } .pos-teach .pos-screen:hover .play svg { transform: scale(1.06); }
 .pos-teach h2 { font-size: clamp(2.3rem, 4.2vw, 3.9rem); }
+
+/* /runly-pos/descargar: each platform with its capture beside it on a desktop. */
+.pos-start-shot { display: none; }
+@media (min-width: 900px) {
+  main.pos:has(.pos-start) { overflow: clip; }
+  .pos-start section { display: grid; grid-template-columns: minmax(0, 44rem) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
+  .pos-start-shot { display: block; }
+  .pos-start-shot.pos-screen { width: 52rem; }
+  .pos-start-shot.pos-phone { width: min(17rem, 100%); justify-self: center; }
+}
+.pos-also { display: inline-flex; align-items: center; min-height: 2.75rem; }

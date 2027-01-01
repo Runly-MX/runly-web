@@ -1,0 +1,139 @@
+---
+// Runly POS for Android. Spanish only, like /runly-pos. The build offered comes from src/data/runly-pos-release.ts; the QR and the
+// barcode of the hero come from src/components/pos/android-codes.ts.
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/layout/Header.astro";
+import Footer from "../../components/layout/Footer.astro";
+import { getDictionary } from "../../i18n";
+import { POS_RELEASE as r, formatMB } from "../../data/runly-pos-release";
+import { Download } from "@lucide/astro";
+import * as shot from "../../components/pos/shots";
+import { qr, ean } from "../../components/pos/android-codes";
+import "../../styles/pos.css";
+import "../../styles/pos-android.css";
+
+export const prerender = true;
+const dict = getDictionary("es");
+const phone = { widths: [390, 780], sizes: "(min-width: 900px) 20rem, 70vw" };
+
+const steps = [
+  { title: "Apunta", text: "La cámara lee el código de barras y el producto entra a la venta. También puedes buscarlo o tocar su foto.", src: shot.androidVenta, alt: "Runly POS en un teléfono: buscador con botón de cámara, productos y el total de la venta" },
+  { title: "Cobra", text: "Efectivo, tarjeta, transferencia o varias formas a la vez, con el cambio calculado.", src: shot.androidCobro, alt: "Pantalla de cobro en un teléfono, con las formas de pago y el teclado numérico" },
+  { title: "Entrega", text: "Imprime el ticket por Wi-Fi o Bluetooth y sigue con la siguiente persona.", src: shot.androidTicket, alt: "Venta terminada en un teléfono, con el comprobante enviado a la impresora y el detalle del ticket" },
+];
+
+const before = [
+  { q: "Es una versión de prueba", a: "Úsala para conocerla y probar tus equipos. Todavía no la uses para atender clientes." },
+  { q: "Una caja para cada equipo", a: "Crea una caja nueva en Runly para el teléfono. No uses la misma que ya tienes en otra computadora." },
+  { q: "Antes de desinstalarla", a: "Revisa que diga «En línea». Desinstalar borra las ventas que aún no se hayan enviado." },
+];
+
+const faq = [
+  { q: "¿Qué impresoras puedo usar?", a: "Térmicas de 58 u 80 mm por Wi-Fi, cable de red o Bluetooth. La app tiene un botón para imprimir una prueba." },
+  { q: "¿Y si tengo iPhone?", a: "Cobra desde el navegador: entra a tu Runly y abre Punto de venta. La aplicación es solo para Android." },
+  { q: "¿Cómo la actualizo?", a: "Descarga la versión nueva desde aquí e instálala encima. Conserva la conexión, los PIN y las ventas. Cuando salga la versión final, habrá que desinstalar antes la de prueba." },
+  { q: "¿Necesito una cuenta?", a: "Sí, una cuenta de Runly con el módulo Punto de venta. Si no la tienes, escríbenos.", contact: true },
+];
+---
+
+<BaseLayout title="Runly POS para Android | Descarga la caja para tu teléfono" description="Runly POS para Android: escanea con la cámara, cobra e imprime desde tu teléfono o tableta, también sin internet. Descarga la versión de prueba." locale="es" path="/runly-pos/android" hasEnglish={false}>
+  <Header locale="es" nav={dict.nav} />
+  <main id="contenido" class="pos" data-pos>
+    <section class="pa-hero" data-pos-scene>
+      <div class="pos-wrap pa-hero-grid">
+        <div class="pa-copy">
+          <h1>Tu caja, en tu teléfono</h1>
+          <p class="pos-lead">Escanea con la cámara, cobra e imprime desde un teléfono o una tableta con Android. También cuando se va el internet.</p>
+          <div class="pa-get">
+            <div>
+              <a href={r.android.url} class="pos-btn"><Download class="h-5 w-5" aria-hidden="true" /> Descargar para Android</a>
+              <p>{formatMB(r.android.bytes)}, versión de prueba {r.android.version}<br />Android 7 o posterior, 64 bits</p>
+            </div>
+            <figure class="pa-qr">
+              <svg viewBox={`0 0 ${qr.size} ${qr.size}`} role="img" aria-label="Código QR que abre esta página en tu teléfono" shape-rendering="crispEdges"><path d={qr.path} fill="#14222f" /></svg>
+              <figcaption>Ábrela en tu teléfono con la cámara</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="pa-stage">
+          <div class="pa-code" aria-hidden="true">
+            <svg viewBox={`0 0 ${ean.width} 1`} preserveAspectRatio="none">{ean.bars.map(([x, w]) => <rect x={x} width={w} height="1" />)}</svg>
+            <div class="pa-scan"><i></i></div>
+          </div>
+          <div class="pos-phone pa-back"><Image src={shot.androidCobro} alt="Cobro de una venta en un teléfono Android" class="pos-shot" {...phone} loading="eager" /></div>
+          <div class="pos-phone pa-front"><Image src={shot.androidVenta} alt="Runly POS en un teléfono Android con una venta en curso" class="pos-shot" {...phone} loading="eager" fetchpriority="high" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pa-sale" data-pos-scene="pin" data-steps="3" aria-labelledby="venta">
+      <div class="pa-pin">
+        <div class="pos-wrap">
+          <h2 id="venta">Apunta, cobra, entrega</h2>
+          <ol>
+            {steps.map((s) => (
+              <li>
+                <h3>{s.title}</h3>
+                <p class="pos-text">{s.text}</p>
+                <div class="pos-phone"><Image src={s.src} alt={s.alt} class="pos-shot" {...phone} /></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="pa-night" data-pos-scene aria-labelledby="sin-internet">
+      <div class="pos-wrap pa-night-grid">
+        <div>
+          <h2 id="sin-internet">Sin señal, sigue vendiendo</h2>
+          <p class="pos-lead">Cada venta queda guardada en el teléfono con su folio. Cuando vuelve la conexión, se envía sola a Runly.</p>
+          <div class="pos-phone pa-offline"><Image src={shot.androidSinInternet} alt="Runly POS en un teléfono con el aviso de sin internet, tres ventas por enviar y una venta en curso" class="pos-shot" {...phone} /></div>
+        </div>
+        <figure class="pa-wide">
+          <div class="pos-phone"><Image src={shot.androidHorizontal} alt="Runly POS en horizontal: productos a la izquierda y la venta con su total a la derecha" class="pos-shot" widths={[640, 1200, 1800, 2400]} sizes="(min-width: 900px) 58rem, 100vw" /></div>
+          <figcaption>De lado, para dejarlo en el mostrador.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="pos-get" id="instalar" aria-labelledby="instalar-titulo">
+      <div class="pos-wrap pa-install">
+        <div>
+          <h2 id="instalar-titulo">Instálala en cuatro pasos</h2>
+          <ol>
+            <li><h3>Descarga</h3><p>Abre esta página en tu teléfono y pulsa <strong>Descargar para Android</strong>.</p></li>
+            <li><h3>Permite la instalación</h3><p>Abre el archivo desde <strong>Descargas</strong>. Si Android lo pide, permite <strong>instalar apps desconocidas</strong> y vuelve atrás.</p></li>
+            <li><h3>Instala</h3><p>Pulsa <strong>Instalar</strong>. Si Play Protect avisa, elige <strong>Más detalles</strong> y luego <strong>Instalar de todos modos</strong>: la app todavía no está en Google Play.</p></li>
+            <li><h3>Conecta tu tienda</h3><p>Escribe {r.instanceUrl.replace("https://", "")}, entra con tu cuenta de administrador y elige una caja nueva, solo para ese teléfono.</p></li>
+          </ol>
+          <a href={r.android.url} class="pos-btn"><Download class="h-5 w-5" aria-hidden="true" /> Descargar para Android</a>
+          <p class="meta">{formatMB(r.android.bytes)}, versión de prueba {r.android.version}</p>
+          <details>
+            <summary>Para tu técnico</summary>
+            <p>Versión {r.android.version}, arm64. SHA-256: <span style="overflow-wrap:anywhere">{r.android.sha256}</span></p>
+          </details>
+        </div>
+        <div class="pos-phone"><Image src={shot.androidConectar} alt="Pantalla para conectar la caja con la dirección de tu Runly y la cuenta del administrador" class="pos-shot" {...phone} /></div>
+      </div>
+    </section>
+
+    <section class="pos-gear pa-before" aria-labelledby="antes">
+      <div class="pos-wrap">
+        <h2 id="antes">Antes de usarla</h2>
+        <dl>{before.map((b) => <div><dt>{b.q}</dt><dd>{b.a}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section class="pos-faq" aria-labelledby="preguntas">
+      <div class="pos-wrap">
+        <h2 id="preguntas">Preguntas frecuentes</h2>
+        <div class="pos-faq-list">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}{f.contact && <> <a class="pos-link" href="/#contacto">Escríbenos</a>.</>}</p></details>)}</div>
+        <p class="mt-8"><a class="pos-link pa-more" href="/runly-pos">Ver la versión para Windows</a></p>
+      </div>
+    </section>
+  </main>
+  <Footer locale="es" footer={dict.footer} showStatus={false} />
+</BaseLayout>
+<script>import "../../lib/pos-scenes";</script>

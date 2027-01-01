@@ -20,3 +20,9 @@ export const ticket = {
   subtotal: "$425.83", tax: "$68.14", total: "$493.97", cash: "$700.00", change: "$206.03",
 };
 export const waiting = [["NOGAL-C2-00000030", "$158.00"], ["NOGAL-C2-00000031", "$96.50"], ["NOGAL-C2-00000032", "$241.20"]];
+export { default as androidVenta } from "../../assets/runly-pos/android-venta.png";
+export { default as androidCobro } from "../../assets/runly-pos/android-cobro.png";
+export { default as androidTicket } from "../../assets/runly-pos/android-ticket.png";
+export { default as androidSinInternet } from "../../assets/runly-pos/android-sin-internet.png";
+export { default as androidConectar } from "../../assets/runly-pos/android-conectar.png";
+export { default as androidHorizontal } from "../../assets/runly-pos/android-horizontal.png";

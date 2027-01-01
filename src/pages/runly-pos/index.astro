@@ -38,7 +38,7 @@ const faq = [
   { q: "¿Qué necesito para empezar?", a: "Una computadora con Windows 10 u 11 de 64 bits y una cuenta de Runly con el módulo Punto de venta. Si todavía no tienes cuenta, escríbenos y te ayudamos a abrirla." },
   { q: "¿Puedo tener varias cajas?", a: "Sí. Cada una lleva su propia serie de folios y su propio corte, y todas comparten catálogo, precios y clientes." },
   { q: "¿Pierdo algo al actualizar?", a: "No. Cierra Runly POS e instala la versión nueva encima: conserva la conexión, los PIN, la caja abierta y las ventas por enviar." },
-  { q: "¿Funciona en mi teléfono?", a: "La web de Runly ya cobra desde el navegador del teléfono. También hay una aplicación para Android en versión de prueba." },
+  { q: "¿Funciona en mi teléfono?", a: "La web de Runly ya cobra desde el navegador del teléfono. También hay una aplicación para Android en versión de prueba.", link: { href: "/runly-pos/android", text: "Conocer la app para Android" } },
 ];
 ---
 
@@ -54,6 +54,7 @@ const faq = [
             <div class="pos-hero-get">
               <a href="#descargar" class="pos-btn"><Download class="h-5 w-5" aria-hidden="true" /> Descargar para Windows</a>
               <small>{formatMB(r.windows.bytes)}, para Windows 10 y 11</small>
+              <a class="pos-link pos-also" href="/runly-pos/android">También para Android</a>
             </div>
           </div>
         </div>
@@ -131,7 +132,7 @@ const faq = [
         <div class="pos-trio">
           <div><h3>Windows, para el mostrador</h3><p class="pos-text">Con fotos para tocar o en modo teclado para ir más rápido. Es la que vende sin internet.</p></div>
           <div><h3>Web, para mesas y oficina</h3><p class="pos-text">Sin instalar nada: caja, mesas, comandas y cocina desde el navegador de cualquier equipo.</p></div>
-          <div><h3>Android, en prueba</h3><p class="pos-text">La misma caja en teléfono y tableta, con la cámara como lector. <a class="pos-link" href="/runly-pos/descargar#android">Descargar la versión de prueba</a></p></div>
+          <div><h3>Android, en prueba</h3><p class="pos-text">La misma caja en teléfono y tableta, con la cámara como lector. <a class="pos-link" href="/runly-pos/android">Conocer y descargar la versión de prueba</a></p></div>
         </div>
       </div>
     </section>
@@ -200,7 +201,7 @@ const faq = [
     <section class="pos-faq" aria-labelledby="preguntas">
       <div class="pos-wrap">
         <h2 id="preguntas">Antes de decidir</h2>
-        <div class="pos-faq-list">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+        <div class="pos-faq-list">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}{f.link && <> <a class="pos-link" href={f.link.href}>{f.link.text}</a></>}</p></details>)}</div>
         <p class="pos-lead mt-10">¿Otra duda? <a class="pos-link" href="/#contacto">Escríbenos</a> y te respondemos.</p>
       </div>
     </section>

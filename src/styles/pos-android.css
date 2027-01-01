@@ -1,0 +1,94 @@
+/* src/styles/pos-android.css - /runly-pos/android, on top of pos.css. One idea: the phone camera is the scanner, so a real barcode
+   stands behind the hero and a turquoise line reads it with the scroll (--p). Still and complete without .pos-live. */
+.pa-hero { position: relative; overflow: clip; background: var(--counter); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.pa-hero-grid { display: grid; gap: 2.5rem; }
+.pa-copy { position: relative; z-index: 2; display: grid; gap: 1.5rem; align-content: center; }
+.pos .pa-copy h1 { font-size: clamp(2.9rem, 7vw, 6.5rem); }
+.pa-get { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem 2rem; margin-top: 0.5rem; }
+.pa-get .pos-btn { padding-inline: 1.25rem; }
+.pa-get p { margin-top: 0.75rem; color: var(--soft); line-height: 1.5; }
+.pa-qr { display: none; margin: 0; width: 10rem; }
+.pa-qr svg { display: block; width: 10rem; height: 10rem; background: #fff; border-radius: 1rem; padding: 0.25rem; box-shadow: var(--lift); }
+.pa-qr figcaption { margin-top: 0.6rem; color: var(--soft); font-size: 0.9rem; line-height: 1.35; text-align: center; }
+
+.pa-stage { position: relative; display: flex; justify-content: center; align-items: flex-start; padding-block: 1.5rem; }
+.pa-stage .pos-phone { position: relative; width: min(17rem, 56%); }
+.pa-stage .pa-front { z-index: 1; }
+.pa-stage .pa-back { margin: 3.5rem -14% 0 0; order: 2; width: min(14rem, 46%); }
+.pa-stage .pa-front { margin-right: -2%; }
+.pa-code { position: absolute; inset: 0 calc(50% - 50vw); pointer-events: none; }
+.pa-code svg { display: block; width: 100%; height: 100%; fill: #dbe3ed; }
+html[data-theme="dark"] .pa-code svg { fill: #17283a; }
+.pa-scan { position: absolute; inset: 0; transform: translate3d(0, 58%, 0); }
+.pa-scan i { display: block; height: 3px; background: var(--charge); box-shadow: 0 0 1.25rem 0.2rem rgb(8 127 112 / 0.55); }
+.pos-live .pa-scan { transform: translate3d(0, calc(12% + clamp(0, (var(--p) - 0.4) * 2.2, 1) * 76%), 0); }
+.pos-live .pa-front { transform: translate3d(0, calc((0.55 - var(--p)) * 3rem), 0); }
+.pos-live .pa-back { transform: translate3d(0, calc((0.55 - var(--p)) * 7rem), 0); }
+@media (min-width: 900px) {
+  .pa-qr { display: block; }
+  .pa-hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; align-items: center; }
+  /* The barcode stands on the side of the phones, so the text keeps a clean ground. */
+  .pa-stage { position: static; }
+  .pa-code { inset: 0 0 0 54%; }
+  .pa-code svg { fill: #d3dde9; }
+  .pa-stage .pos-phone { width: min(19rem, 60%); }
+  .pa-stage .pa-back { width: min(16rem, 50%); margin-top: 6rem; margin-right: -8%; }
+  .pos .pa-night h2 { font-size: clamp(2.3rem, 4.4vw, 4rem); }
+  .pos-live .pa-front { transform: translate3d(0, calc((0.55 - var(--p)) * 7rem), 0); }
+  .pos-live .pa-back { transform: translate3d(0, calc((0.55 - var(--p)) * 18rem), 0); }
+}
+
+/* Three steps: stacked on a phone, one pinned phone that changes capture on a desktop. */
+.pa-sale { background: var(--card); }
+.pa-pin { padding-block: clamp(4.5rem, 9vw, 8rem); }
+.pa-sale ol { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: 4rem; }
+.pa-sale li h3 { margin-bottom: 0.4rem; }
+.pa-sale li .pos-phone { width: min(18rem, 78%); margin: 1.75rem auto 0; }
+@media (min-width: 900px) {
+  .pa-sale ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
+  .pos-live .pa-sale { height: 320vh; }
+  .pos-live .pa-pin { position: sticky; top: 0; height: 100svh; min-height: 36rem; padding-block: 6.5rem 2rem; overflow: clip; }
+  .pos-live .pa-pin > .pos-wrap { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .pos-live .pa-sale h2 { max-width: 32rem; }
+  .pos-live .pa-sale ol { grid-template-columns: minmax(0, 26rem); gap: 0; }
+  .pos-live .pa-sale li { padding: 1.1rem 0 1.1rem 1.4rem; border-left: 4px solid var(--line); opacity: 0.75; transition: opacity 0.35s, border-color 0.35s; }
+  .pos-live .pa-sale li .pos-phone { position: absolute; top: 50%; right: 14%; margin: 0; width: min(21rem, calc((100svh - 10rem) * 0.45)); opacity: 0; transform: translate3d(0, calc(-50% + 3rem), 0); transition: opacity 0.45s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); pointer-events: none; }
+  .pos-live .pa-sale[data-step="1"] li:nth-child(1), .pos-live .pa-sale[data-step="2"] li:nth-child(2), .pos-live .pa-sale[data-step="3"] li:nth-child(3) { opacity: 1; border-color: var(--blue); }
+  .pos-live .pa-sale[data-step="1"] li:nth-child(1) .pos-phone, .pos-live .pa-sale[data-step="2"] li:nth-child(2) .pos-phone, .pos-live .pa-sale[data-step="3"] li:nth-child(3) .pos-phone { opacity: 1; transform: translate3d(0, -50%, 0); }
+}
+
+/* Without signal: night, one phone upright and one lying on the counter. */
+.pa-night { --soft: #b4c3d3; overflow: clip; background: #0b1520; color: #edf3f9; padding-block: clamp(4.5rem, 9vw, 8rem); }
+.pa-night .pos-lead { margin-top: 1.5rem; }
+.pa-night-grid { display: grid; gap: 3.5rem; align-items: center; }
+.pa-offline { width: min(17rem, 72%); margin: 2.5rem auto 0; }
+.pa-wide { margin: 0; min-width: 0; }
+.pa-wide .pos-phone { border-radius: clamp(0.8rem, 2.4vw, 2.4rem); }
+.pa-wide img { border-radius: clamp(0.5rem, 2vw, 2rem); }
+.pa-wide figcaption { margin-top: 1.25rem; color: var(--soft); font-weight: 700; font-size: 1.125rem; }
+@media (min-width: 900px) {
+  .pa-night-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2.5rem, 5vw, 5rem); }
+  .pa-offline { width: 16rem; margin-inline: 0; }
+  .pa-wide { width: calc(100% + max(0px, (100vw - 82rem) / 2) + clamp(1.25rem, 4vw, 3rem) + 1rem); }
+  .pos-live .pa-wide .pos-phone { transform: translate3d(calc((0.45 - var(--p)) * 5rem), 0, 0); }
+  .pos-live .pa-offline { transform: translate3d(0, calc((0.5 - var(--p)) * 4rem), 0); }
+}
+
+/* Install. */
+.pa-install { display: grid; gap: 3.5rem; }
+.pos .pa-install ol { margin-top: 3rem; gap: 2.25rem; max-width: 38rem; }
+.pos .pa-install ol li { grid-template-columns: 3.5rem 1fr; align-content: start; }
+.pos .pa-install ol li::before { font-size: 4rem; }
+.pos .pa-install ol strong { color: #fff; }
+.pa-install > .pos-phone { width: min(18rem, 78%); margin-inline: auto; }
+@media (min-width: 900px) {
+  .pa-install { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pa-install > .pos-phone { position: sticky; top: 7rem; align-self: start; width: min(20rem, 100%); }
+}
+
+.pos .pa-before dl { grid-template-columns: minmax(0, 1fr); }
+.pos .pa-before dl div { grid-template-columns: minmax(0, 1fr); }
+.pos .pa-before dd { grid-column: 1; font-size: 1.0625rem; }
+@media (min-width: 760px) { .pos .pa-before dl div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } .pos .pa-before dd { grid-column: 2; } }
+.pa-more { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (min-width: 1280px) { .pa-stage .pa-back { margin-right: -18%; } }
